@@ -3,7 +3,7 @@ import { Facebook, Instagram, Youtube, Mail, MapPin, Phone, CreditCard } from 'l
 import { useTable } from '../../hooks/useTable'
 import { useSite } from '../../hooks/useHome'
 
-const col = 'mb-3 text-base font-semibold'
+const col = 'mb-3 text-base font-semibold text-left'
 export default function Footer() {
   const settings = useTable('settings')
   const site = useSite()
@@ -21,7 +21,7 @@ export default function Footer() {
       <div className="container-page grid gap-10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to="/" aria-label={`${settings.storeName} — home`} className="inline-block">
-            <img src={settings.logo || '/images/logo/aurelia-logo.png'} alt={settings.storeName} className="h-16 w-auto sm:h-20" />
+            <img src={settings.logo || '/images/logo/aurelia-logo.png'} alt={settings.storeName} className="h-20 w-auto sm:h-24" />
           </Link>
           <p className="mt-3 max-w-xs text-sm text-ink/70">{site.footerAbout}</p>
           {socials.length > 0 && (

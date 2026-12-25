@@ -239,7 +239,7 @@ export default function Settings() {
             <h2 className="mb-1 font-serif text-xl font-normal">Site logo</h2>
             <p className="mb-4 text-xs text-ink/50">Replaces the default Aurelia logo across the store, admin and loading screens.</p>
             <div className="flex flex-wrap items-start gap-4">
-              <div className="h-24 w-auto overflow-hidden rounded border border-ink/10 bg-cream-200"><Visual id={draft.logo || '/images/logo/aurelia-logo.png'} className="h-24 w-auto" iconSize={40} /></div>
+              <div className="h-32 w-auto overflow-hidden rounded-xl border-2 border-ink/20 bg-white shadow-sm"><img src={draft.logo || '/images/logo/aurelia-logo.png'} alt={settings.storeName} className="h-full w-auto object-contain" /></div>
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <input ref={logoInputRef} type="file" accept="image/*" className="hidden" onChange={onLogoUpload} />
