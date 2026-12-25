@@ -29,7 +29,7 @@
   .input { @apply w-full border border-ink/40 px-4 py-3 text-sm outline-none transition-colors focus:border-ink focus-visible:ring-2 focus-visible:ring-ink/10; }
 }
 
-.scroll-reveal { transition: opacity 450ms ease-out, transform 450ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.admin-scope h1, .admin-scope h2, .admin-scope h3 { text-align: left; }
 
 @keyframes marqueeScroll {
   from { transform: translateX(0); }

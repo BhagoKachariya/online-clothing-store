@@ -110,6 +110,24 @@ export default function AdminLayout() {
     }, 0),
   }
 
+  const routeTitles: Record<string, string> = {
+    '/admin': 'Dashboard',
+    '/admin/products': 'Products',
+    '/admin/products/new': 'New product',
+    '/admin/collections': 'Collections',
+    '/admin/inventory': 'Inventory',
+    '/admin/orders': 'Orders',
+    '/admin/customers': 'Customers',
+    '/admin/coupons': 'Coupons',
+    '/admin/reviews': 'Reviews',
+    '/admin/content': 'Store content',
+    '/admin/pages': 'Pages & site text',
+    '/admin/reports': 'Reports',
+    '/admin/settings': 'Settings',
+    '/admin/users': 'Admin users',
+  }
+  const pageTitle = routeTitles[location.pathname] || location.pathname.split('/').filter(Boolean).pop()?.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) || 'Dashboard'
+
   const doLogout = () => { logout(); navigate('/admin/login') }
 
   const sidebar = (
@@ -165,7 +183,7 @@ export default function AdminLayout() {
   )
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#f6f4f0]">
+    <div className="admin-scope flex h-screen overflow-hidden bg-[#f6f4f0]">
       <a
         href="#admin-main"
         onClick={(e) => { e.preventDefault(); const main = mainRef.current; if (main) { main.scrollTop = 0; main.focus() } }}
@@ -211,7 +229,16 @@ export default function AdminLayout() {
             <Menu size={20} />
           </button>
           <span className="font-serif text-lg tracking-[0.2em] lg:hidden" aria-hidden="true">AURELIA</span>
+          <h1 className="hidden text-left font-serif text-lg tracking-wide text-ink lg:block">{pageTitle}</h1>
           <div className="ml-auto flex items-center gap-2">
+            <span className="hidden text-sm text-ink/60 sm:inline">{user?.name}</span>
+            <button
+              type="button"
+              onClick={doLogout}
+              className="inline-flex items-center gap-1.5 rounded-none border border-ink/25 bg-white px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-ink hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none"
+            >
+              <LogOut size={13} aria-hidden="true" /> <span className="hidden sm:inline">Sign out</span>
+            </button>
             <Link
               to="/"
               target="_blank"

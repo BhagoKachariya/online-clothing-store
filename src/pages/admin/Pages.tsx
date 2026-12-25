@@ -1,6 +1,8 @@
-import { ChangeEvent, useEffect, useState } from 'react'
+import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { Plus, RotateCcw, Save, Trash2 } from 'lucide-react'
 import { api } from '../../lib/api'
+import Visual from '../../components/Visual'
+import { saveImage } from '../../lib/images'
 import { Card, Field, PageHeader, btnOutline, btnPrimary, iconBtnDanger, useToast } from '../../components/Admin/ui'
 
 type Draft = Record<string, any>
@@ -72,6 +74,8 @@ export default function PagesAdmin() {
   const [saved, setSaved] = useState<Draft>({})
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
+  const [imageBusy, setImageBusy] = useState(false)
+  const imageInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     let active = true
@@ -106,6 +110,22 @@ export default function PagesAdmin() {
       setPathIn(next[section], path, value)
       return next
     })
+  }
+
+  const onAboutImage = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setImageBusy(true)
+    try {
+      const url = await saveImage(file)
+      update('about', 'image', url)
+      toast('Image uploaded.', 'success')
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Upload failed.', 'error')
+    } finally {
+      setImageBusy(false)
+      if (imageInputRef.current) imageInputRef.current.value = ''
+    }
   }
 
   const reset = () => {
@@ -205,7 +225,32 @@ export default function PagesAdmin() {
           <div className="grid gap-4 md:grid-cols-2">
             {textField('about', 'kicker', 'Kicker')}
             {textField('about', 'heading', 'Heading')}
-            {textField('about', 'image', 'Image reference', { hint: 'A direct image path/URL or artwork id such as blush-2-dress.' })}
+            <Field label="Image" htmlFor="pg-about-image" hint="Upload an image or enter a path/URL/artwork id.">
+              <div className="space-y-3">
+                <div className="h-40 w-40 overflow-hidden rounded border border-ink/10 bg-cream-200">
+                  <Visual id={String(getPath(draft.about, 'image') ?? '')} className="h-full w-full" iconSize={48} />
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    ref={imageInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={onAboutImage}
+                  />
+                  <button type="button" onClick={() => imageInputRef.current?.click()} disabled={imageBusy} className="btn-outline inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs">
+                    {imageBusy ? 'Uploading…' : 'Upload image'}
+                  </button>
+                  <input
+                    id="pg-about-image"
+                    className="input min-w-[220px] flex-1"
+                    value={getPath(draft.about, 'image') ?? ''}
+                    placeholder="Image path/URL or artwork id"
+                    onChange={(e) => update('about', 'image', e.target.value)}
+                  />
+                </div>
+              </div>
+            </Field>
             {textField('about', 'ctaLabel', 'Button label')}
             {textField('about', 'ctaTo', 'Button link')}
             <div className="md:col-span-2">

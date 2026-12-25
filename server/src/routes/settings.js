@@ -5,7 +5,7 @@ import { auth } from '../middleware/auth.js'
 const router = express.Router()
 
 // Public: shoppers need these. Only the listed keys are returned.
-const PUBLIC_KEYS = ['storeName', 'tagline', 'currency', 'supportEmail', 'supportPhone', 'address', 'freeShippingThreshold', 'shippingFee', 'taxRate', 'lowStockThreshold', 'paymentMethods', 'socialLinks']
+const PUBLIC_KEYS = ['storeName', 'tagline', 'currency', 'supportEmail', 'supportPhone', 'address', 'freeShippingThreshold', 'shippingFee', 'taxRate', 'lowStockThreshold', 'paymentMethods', 'socialLinks', 'upiId', 'qrImage']
 
 // Older seeds stored some settings under site.* keys. Fall back to those when
 // the flat key has not been saved yet.

@@ -9,7 +9,7 @@ import { usePublicCoupons } from '../hooks/useStore'
 import { useSite } from '../hooks/useHome'
 import { db, priceOrder } from '../lib/db'
 import { money } from '../lib/format'
-import { useToast } from '../components/Admin/ui'
+import { Modal, useToast } from '../components/Admin/ui'
 import Visual from '../components/Visual'
 
 type FieldKey = 'email' | 'fullName' | 'phone' | 'line1' | 'city' | 'state' | 'pincode' | 'payment'
@@ -38,6 +38,7 @@ export default function Checkout() {
   const [couponError, setCouponError] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [orderError, setOrderError] = useState('')
+  const [paymentOpen, setPaymentOpen] = useState(false)
 
   useEffect(() => {
     if (!form.state && defaultState) setForm((f) => (f.state ? f : { ...f, state: defaultState }))
@@ -91,11 +92,16 @@ export default function Checkout() {
     e.preventDefault()
     setOrderError('')
     if (!validate()) return
+    if (!lines.length) {
+      setOrderError('Some items in your cart are no longer available. Please review your cart and try again.')
+      return
+    }
+    setPaymentOpen(true)
+  }
+
+  const confirmOrder = async () => {
+    setOrderError('')
     try {
-      if (!lines.length) {
-        setOrderError('Some items in your cart are no longer available. Please review your cart and try again.')
-        return
-      }
       const res = await db.orders.createFromCheckout({
         items: lines.map(({ item: i }) => ({ productId: i.productId, colour: i.colour, size: i.size, qty: i.qty })),
         address: {
@@ -107,6 +113,7 @@ export default function Checkout() {
         couponCode: priced.coupon ? appliedCode : undefined,
       })
       clear()
+      setPaymentOpen(false)
       navigate(`/order/${res.orderId}?t=${res.accessToken}`, { replace: true })
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Could not place your order. Please try again.'
@@ -262,6 +269,53 @@ export default function Checkout() {
           </div>
         </aside>
       </form>
+      <Modal open={paymentOpen} onClose={() => setPaymentOpen(false)} title={`Pay with ${paymentMethod}`}>
+        <div className="space-y-4">
+          {paymentMethod === 'UPI' && (
+            <div className="space-y-3">
+              {settings.qrImage && <div className="mx-auto h-40 w-40 overflow-hidden rounded border border-ink/10 bg-cream-200"><Visual id={settings.qrImage} className="h-full w-full" iconSize={64} /></div>}
+              {settings.upiId && <p className="text-center text-sm">UPI ID: <span className="font-medium">{settings.upiId}</span></p>}
+              <p className="text-xs text-ink/60">Scan the QR or pay to the UPI ID, then confirm below.</p>
+            </div>
+          )}
+          {paymentMethod === 'Card' && (
+            <div className="space-y-3">
+              <div>
+                <label className="mb-1 block text-sm">Card number</label>
+                <input className="input" placeholder="1234 5678 9012 3456" />
+              </div>
+              <div>
+                <label className="mb-1 block text-sm">Name on card</label>
+                <input className="input" placeholder="Cardholder name" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-sm">Expiry</label>
+                  <input className="input" placeholder="MM/YY" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm">CVV</label>
+                  <input className="input" placeholder="123" />
+                </div>
+              </div>
+            </div>
+          )}
+          {paymentMethod === 'Net Banking' && (
+            <div className="space-y-3">
+              <p className="text-sm text-ink/60">Pay to the admin UPI ID:</p>
+              {settings.upiId && <p className="text-center text-lg font-medium">{settings.upiId}</p>}
+              {settings.qrImage && <div className="mx-auto h-40 w-40 overflow-hidden rounded border border-ink/10 bg-cream-200"><Visual id={settings.qrImage} className="h-full w-full" iconSize={64} /></div>}
+            </div>
+          )}
+          {paymentMethod === 'Wallet' && <p className="text-sm text-ink/60">Complete the payment in your wallet app, then confirm.</p>}
+          {paymentMethod === 'Cash on Delivery' && <p className="text-sm text-ink/60">Pay in cash when your order arrives.</p>}
+          {orderError && <p role="alert" className="text-xs text-sale">{orderError}</p>}
+        </div>
+        <div className="mt-5 flex justify-end gap-2">
+          <button type="button" onClick={() => setPaymentOpen(false)} className="btn-outline">Cancel</button>
+          <button type="button" onClick={confirmOrder} className="btn">Confirm payment · {money(priced.total)}</button>
+        </div>
+      </Modal>
     </div>
-  )
+)
 }

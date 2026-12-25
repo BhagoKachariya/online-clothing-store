@@ -175,6 +175,8 @@ export interface StoreSettings {
   taxRate: number
   lowStockThreshold: number
   paymentMethods: string[]
+  upiId?: string
+  qrImage?: string
   socialLinks: SocialLinks
 }
 

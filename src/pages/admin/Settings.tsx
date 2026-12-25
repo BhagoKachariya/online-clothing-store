@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { ChangeEvent, useEffect, useRef, useState } from 'react'
+import { saveImage } from '../../lib/images'
+import Visual from '../../components/Visual'
 import { RotateCcw, Save } from 'lucide-react'
 import { useTable } from '../../hooks/useTable'
 import { db } from '../../lib/db'
@@ -25,6 +27,8 @@ export default function Settings() {
   const [draft, setDraft] = useState<StoreSettings>(() => ({ ...settings, paymentMethods: [...settings.paymentMethods], socialLinks: { ...settings.socialLinks } }))
   useEffect(() => { setDraft({ ...settings, paymentMethods: [...settings.paymentMethods], socialLinks: { ...settings.socialLinks } }) }, [settings])
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [qrBusy, setQrBusy] = useState(false)
+  const qrInputRef = useRef<HTMLInputElement>(null)
 
   const saved: StoreSettings = { ...settings, paymentMethods: [...settings.paymentMethods], socialLinks: { ...settings.socialLinks } }
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved)
@@ -47,6 +51,22 @@ export default function Settings() {
       paymentMethods: d.paymentMethods.includes(m) ? d.paymentMethods.filter((x) => x !== m) : [...d.paymentMethods, m],
     }))
     clearError('paymentMethods')
+  }
+
+  const onQrUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setQrBusy(true)
+    try {
+      const url = await saveImage(file)
+      setDraft((d) => ({ ...d, qrImage: url }))
+      toast('QR uploaded.', 'success')
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Upload failed.', 'error')
+    } finally {
+      setQrBusy(false)
+      if (qrInputRef.current) qrInputRef.current.value = ''
+    }
   }
 
   const save = async () => {
@@ -169,6 +189,32 @@ export default function Settings() {
               </div>
               {errors.paymentMethods && <p id="st-pay-error" className="mt-2 text-xs text-sale" role="alert">{errors.paymentMethods}</p>}
             </fieldset>
+          </Card>
+
+          <Card className="p-5">
+            <h2 className="mb-1 font-serif text-xl font-normal">Payment details</h2>
+            <p className="mb-4 text-xs text-ink/50">Shown to customers when they choose UPI or scan to pay.</p>
+            <div className="grid gap-4 md:grid-cols-2">
+              <Field label="UPI ID" htmlFor="st-upi">
+                <input id="st-upi" className="input" value={draft.upiId ?? ''} onChange={(e) => setDraft((d) => ({ ...d, upiId: e.target.value }))} placeholder="yourname@upi" />
+              </Field>
+              <Field label="QR code" htmlFor="st-qr">
+                <div className="space-y-3">
+                  {draft.qrImage && (
+                    <div className="h-32 w-32 overflow-hidden rounded border border-ink/10 bg-cream-200">
+                      <Visual id={draft.qrImage} className="h-full w-full" iconSize={40} />
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input ref={qrInputRef} type="file" accept="image/*" className="hidden" onChange={onQrUpload} />
+                    <button type="button" onClick={() => qrInputRef.current?.click()} disabled={qrBusy} className="btn-outline inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs">
+                      {qrBusy ? 'Uploading…' : 'Upload QR'}
+                    </button>
+                    <input className="input min-w-[220px] flex-1" value={draft.qrImage ?? ''} placeholder="QR image path/URL/id" onChange={(e) => setDraft((d) => ({ ...d, qrImage: e.target.value }))} />
+                  </div>
+                </div>
+              </Field>
+            </div>
           </Card>
         </div>
       </div>
