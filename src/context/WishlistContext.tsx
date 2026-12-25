@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useCustomerAuth } from './CustomerAuthContext'
 
@@ -24,6 +25,7 @@ function writeLocal(ids: string[]) {
 
 export function WishlistProvider({ children }: { children: ReactNode }) {
   const { user } = useCustomerAuth()
+  const navigate = useNavigate()
   const [ids, setIds] = useState<string[]>(readLocal)
   const idsRef = useRef(ids)
 
@@ -57,6 +59,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   }, [user?.email, commit])
 
   const toggle = useCallback((id: string) => {
+    if (!user?.email) { navigate('/login'); return }
     const current = idsRef.current
     const isSaved = current.includes(id)
     const next = isSaved ? current.filter((x) => x !== id) : [...current, id]
@@ -65,7 +68,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
       const sync = isSaved ? api.wishlist.remove(id) : api.wishlist.add(id)
       sync.catch(() => { /* keep the local change if the request fails */ })
     }
-  }, [user?.email, commit])
+  }, [user?.email, commit, navigate])
 
   const value = useMemo(() => ({ ids, toggle, has: (id: string) => ids.includes(id) }), [ids, toggle])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

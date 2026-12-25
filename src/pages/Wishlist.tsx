@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import ProductGrid from '../components/ProductGrid/ProductGrid'
+import { useCustomerAuth } from '../context/CustomerAuthContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useProducts } from '../context/ProductsAdminContext'
 
 export default function Wishlist() {
+  const { user } = useCustomerAuth()
+  if (!user) return <Navigate to="/login" replace />
   const { ids } = useWishlist()
   const products = useProducts()
   const list = products.filter((p) => ids.includes(p.id))
