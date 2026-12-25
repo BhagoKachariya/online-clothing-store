@@ -29,7 +29,7 @@
   .input { @apply w-full border border-ink/40 px-4 py-3 text-sm outline-none transition-colors focus:border-ink focus-visible:ring-2 focus-visible:ring-ink/10; }
 }
 
-.scroll-reveal { transition: opacity 450ms ease-out, transform 450ms cubic-bezier(0.22, 1, 0.36, 1); }
+.scroll-reveal { transition: opacity 450ms ease-out, transform 450ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1); }
 
 @keyframes marqueeScroll {
   from { transform: translateX(0); }
@@ -41,7 +41,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
-  .animate-check-in, .animate-toast-in, .animate-search-down, .animate-stagger, .fade-in-page, .animate-hero-text, .animate-product-image {
+  .animate-check-in, .animate-toast-in, .animate-search-down, .animate-stagger, .fade-in-page, .animate-hero-text, .animate-hero-zoom, .animate-product-image {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -86,7 +86,11 @@
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.animate-hero-text { animation: heroTextIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-hero-zoom { animation: heroZoom 7s ease-out forwards; transform-origin: center; }
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
 
 @keyframes productImageIn {
   from { opacity: 0; transform: scale(0.94); }

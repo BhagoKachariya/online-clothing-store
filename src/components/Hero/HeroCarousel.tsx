@@ -72,9 +72,9 @@ export default function HeroCarousel({ slides, height = 'min-h-[85vh]', interval
             className={`absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none ${i === current ? 'opacity-100' : 'opacity-0'}`}
           >
             {s.image ? (
-              <img loading="lazy" src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img loading="lazy" src={s.image} alt="" key={i === current ? `hero-zoom-${current}` : `hero-img-${i}`} className={`absolute inset-0 h-full w-full object-cover ${i === current ? 'animate-hero-zoom' : ''}`} />
             ) : (
-              <Visual id={s.id} className="absolute inset-0 h-full w-full" iconSize={140} />
+              <Visual key={i === current ? `hero-zoom-${current}` : `hero-visual-${i}`} id={s.id} className={`absolute inset-0 h-full w-full ${i === current ? 'animate-hero-zoom' : ''}`} iconSize={140} />
             )}
             <div className="absolute inset-0 bg-gradient-to-b from-cream/60 via-cream/40 to-transparent" />
           </div>

@@ -5,9 +5,10 @@ interface Props {
   className?: string
   delay?: number
   y?: number
+  clip?: boolean
 }
 
-export default function ScrollReveal({ children, className = '', delay = 0, y = 16 }: Props) {
+export default function ScrollReveal({ children, className = '', delay = 0, y = 16, clip = false }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
@@ -28,7 +29,11 @@ export default function ScrollReveal({ children, className = '', delay = 0, y = 
       { threshold: 0.05, rootMargin: '0px 0px -24px 0px' },
     )
     observer.observe(el)
-    return () => observer.disconnect()
+    const fallback = window.setTimeout(() => setVisible(true), 1500)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(fallback)
+    }
   }, [])
 
   return (
@@ -36,7 +41,8 @@ export default function ScrollReveal({ children, className = '', delay = 0, y = 
       ref={ref}
       style={{
         transitionDelay: visible ? `${delay}ms` : '0ms',
-        transform: visible ? 'translateY(0)' : `translateY(${y}px)`,
+        transform: visible || clip ? 'none' : `translateY(${y}px)`,
+        clipPath: clip ? (visible ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)') : undefined,
       }}
       className={`scroll-reveal ${visible ? 'opacity-100' : 'opacity-0'} ${className}`}
     >

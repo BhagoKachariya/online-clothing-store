@@ -95,7 +95,7 @@ export default function Home() {
       <section className="overflow-hidden border-y border-ink/10 bg-cream-50 py-20 md:py-28">
         <div className="container-page">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <ScrollReveal>
+            <ScrollReveal clip>
               <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-lg">
                 <div aria-hidden="true" className="absolute -bottom-4 -right-4 hidden h-full w-full border border-ink/15 sm:block" />
                 <figure className="group relative m-0 border border-ink/10 bg-cream-200">

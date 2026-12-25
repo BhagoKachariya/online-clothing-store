@@ -20,6 +20,8 @@ export default function ProductCard({ product: p, showWishlist = true }: { produ
   const [addedLabel, setAddedLabel] = useState('')
   const [primaryPhoto, setPrimaryPhoto] = useState<'loading' | 'loaded' | 'error'>('loading')
   const [hoverPhoto, setHoverPhoto] = useState<'loading' | 'loaded' | 'error'>('loading')
+  const [heartPop, setHeartPop] = useState(false)
+  const toggleHeart = () => { toggle(p.id); setHeartPop(true); setTimeout(() => setHeartPop(false), 300) }
   const onSale = p.compareAt > p.price
   const useSvgDetail = primaryPhoto === 'error' && hoverPhoto === 'error' && Boolean(p.images[2])
   const showHoverLayer = hoverPhoto === 'loaded' || useSvgDetail
@@ -67,10 +69,10 @@ export default function ProductCard({ product: p, showWishlist = true }: { produ
             type="button"
             aria-label={has(p.id) ? `Remove ${p.name} from wishlist` : `Add ${p.name} to wishlist`}
             aria-pressed={has(p.id)}
-            onClick={() => toggle(p.id)}
+            onClick={toggleHeart}
             className="absolute right-2 top-2 z-10 rounded-full bg-cream/90 p-2 transition hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
           >
-            <Heart size={18} fill={has(p.id) ? '#c8102e' : 'none'} color={has(p.id) ? '#c8102e' : '#121212'} />
+            <Heart size={18} fill={has(p.id) ? '#c8102e' : 'none'} color={has(p.id) ? '#c8102e' : '#121212'} className={`transition-transform duration-200 motion-reduce:transition-none ${heartPop ? 'scale-125' : 'scale-100'}`} />
           </button>
         )}
       </div>
