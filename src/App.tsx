@@ -1,39 +1,39 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import AnnouncementBar from './components/AnnouncementBar/AnnouncementBar'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
-import Home from './pages/Home'
-import Collections from './pages/Collections'
-import CollectionDetails from './pages/CollectionDetails'
-import ProductDetails from './pages/ProductDetails'
-import Cart from './pages/Cart'
-import Checkout from './pages/Checkout'
-import OrderConfirmation from './pages/OrderConfirmation'
-import Search from './pages/Search'
-import Wishlist from './pages/Wishlist'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Login from './pages/Login'
-import Account from './pages/Account'
-import AdminLogin from './pages/admin/AdminLogin'
-import AdminLayout from './components/Admin/AdminLayout'
-import Dashboard from './pages/admin/Dashboard'
-import Products from './pages/admin/Products'
-import ProductForm from './pages/admin/ProductForm'
-import CollectionsAdmin from './pages/admin/Collections'
-import Inventory from './pages/admin/Inventory'
-import Orders from './pages/admin/Orders'
-import OrderDetail from './pages/admin/OrderDetail'
-import Customers from './pages/admin/Customers'
-import CustomerDetail from './pages/admin/CustomerDetail'
-import Coupons from './pages/admin/Coupons'
-import Reviews from './pages/admin/Reviews'
-import Content from './pages/admin/Content'
-import PagesAdmin from './pages/admin/Pages'
-import Reports from './pages/admin/Reports'
-import Settings from './pages/admin/Settings'
-import Users from './pages/admin/Users'
+const Home = lazy(() => import('./pages/Home'))
+const Collections = lazy(() => import('./pages/Collections'))
+const CollectionDetails = lazy(() => import('./pages/CollectionDetails'))
+const ProductDetails = lazy(() => import('./pages/ProductDetails'))
+const Cart = lazy(() => import('./pages/Cart'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation'))
+const Search = lazy(() => import('./pages/Search'))
+const Wishlist = lazy(() => import('./pages/Wishlist'))
+const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Login = lazy(() => import('./pages/Login'))
+const Account = lazy(() => import('./pages/Account'))
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
+const AdminLayout = lazy(() => import('./components/Admin/AdminLayout'))
+const Dashboard = lazy(() => import('./pages/admin/Dashboard'))
+const Products = lazy(() => import('./pages/admin/Products'))
+const ProductForm = lazy(() => import('./pages/admin/ProductForm'))
+const CollectionsAdmin = lazy(() => import('./pages/admin/Collections'))
+const Inventory = lazy(() => import('./pages/admin/Inventory'))
+const Orders = lazy(() => import('./pages/admin/Orders'))
+const OrderDetail = lazy(() => import('./pages/admin/OrderDetail'))
+const Customers = lazy(() => import('./pages/admin/Customers'))
+const CustomerDetail = lazy(() => import('./pages/admin/CustomerDetail'))
+const Coupons = lazy(() => import('./pages/admin/Coupons'))
+const Reviews = lazy(() => import('./pages/admin/Reviews'))
+const Content = lazy(() => import('./pages/admin/Content'))
+const PagesAdmin = lazy(() => import('./pages/admin/Pages'))
+const Reports = lazy(() => import('./pages/admin/Reports'))
+const Settings = lazy(() => import('./pages/admin/Settings'))
+const Users = lazy(() => import('./pages/admin/Users'))
 
 function PublicLayout() {
   const { pathname, hash } = useLocation()
@@ -89,7 +89,8 @@ function AdminNotFound() {
 
 export default function App() {
   return (
-    <Routes>
+    <Suspense fallback={<div className="container-page py-24 text-center">Loading…</div>}>
+      <Routes>
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Dashboard />} />
@@ -112,7 +113,8 @@ export default function App() {
         <Route path="*" element={<AdminNotFound />} />
       </Route>
       <Route path="*" element={<PublicLayout />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   )
 }
 

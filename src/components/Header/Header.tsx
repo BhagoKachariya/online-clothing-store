@@ -1,4 +1,4 @@
-﻿import { FormEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
@@ -113,7 +113,7 @@ export default function Header() {
             <Menu size={20} strokeWidth={1.6} />
           </button>
 
-          <Link to="/" aria-label={`${settings.storeName} â€” home`} className="group shrink-0 text-center leading-none md:text-left">
+          <Link to="/" aria-label={`${settings.storeName} — home`} className="group shrink-0 text-center leading-none md:text-left">
             <span className="block whitespace-nowrap font-serif text-[1.35rem] font-medium tracking-[0.2em] transition-colors duration-200 group-hover:text-ink/75 motion-reduce:transition-none sm:text-2xl md:text-[1.7rem]">{settings.storeName.toUpperCase()}</span>
             <span className="mt-1 block pl-[0.34em] text-[7px] font-semibold uppercase tracking-[0.34em] text-ink/40 transition-colors duration-200 group-hover:text-[#a8802f] motion-reduce:transition-none sm:text-[8px] md:pl-0">{site.headerTagline ?? ''}</span>
           </Link>
@@ -159,7 +159,7 @@ export default function Header() {
             </button>
             <Link to={user ? '/account' : '/login'} className={`${icon} hidden sm:inline-flex`} aria-label={user ? 'My account' : 'Sign in'}>
               {user?.avatar
-                ? <img src={user.avatar} alt="" className="h-7 w-7 rounded-full border border-ink/15 object-cover" />
+                ? <img loading="lazy" src={user.avatar} alt="" className="h-7 w-7 rounded-full border border-ink/15 object-cover" />
                 : <User size={19} strokeWidth={1.6} />}
             </Link>
             <Link to="/wishlist" className={`${icon} inline-flex`} aria-label="Wishlist">
@@ -196,7 +196,7 @@ export default function Header() {
               </div>
               <p className="mt-2.5 hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/40 sm:block">
                 {site.searchHints}
-                <span aria-hidden="true" className="mx-1.5 text-[#a8802f]">âœ¦</span>
+                <span aria-hidden="true" className="mx-1.5 text-[#a8802f]">✦</span>
                 {site.searchEscHint}
               </p>
             </form>

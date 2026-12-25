@@ -35,7 +35,7 @@ function initialsOf(name: string) {
 function Avatar({ name, avatar, size = 'md' }: { name: string; avatar?: string; size?: AvatarSize }) {
   const base = `${AVATAR_SIZES[size]} shrink-0 rounded-full border border-ink/15`
   if (avatar) {
-    return <img src={avatar} alt={`${name}'s profile photo`} className={`${base} bg-cream-200 object-cover`} />
+    return <img loading="lazy" src={avatar} alt={`${name}'s profile photo`} className={`${base} bg-cream-200 object-cover`} />
   }
   return (
     <span aria-hidden="true" className={`${base} flex items-center justify-center bg-cream font-serif tracking-wide text-ink`}>

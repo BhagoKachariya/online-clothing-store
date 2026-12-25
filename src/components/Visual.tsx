@@ -1,4 +1,4 @@
-﻿import { ReactNode, useId, useState } from 'react'
+import { ReactNode, useId, useState } from 'react'
 import { isDirectImageRef, useImageSrc } from '../lib/images'
 
 type Kind = 'dress' | 'top' | 'kurta' | 'jacket' | 'pants' | 'gown'
@@ -106,7 +106,7 @@ function PhotoVisual({ refStr, className = '', onPhotoStatus }: { refStr: string
   }
   return (
     <div className={`${base} bg-cream-200`} role="img" aria-label="Product image">
-      <img src={src} alt="" onLoad={() => { setLoaded(true); onPhotoStatus?.('loaded') }} onError={() => { setFailed(true); onPhotoStatus?.('error') }}
+      <img loading="lazy" src={src} alt="" onLoad={() => { setLoaded(true); onPhotoStatus?.('loaded') }} onError={() => { setFailed(true); onPhotoStatus?.('error') }}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`} />
     </div>
   )

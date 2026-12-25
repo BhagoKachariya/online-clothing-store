@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import Visual from '../Visual'
@@ -72,7 +72,7 @@ export default function HeroCarousel({ slides, height = 'min-h-[85vh]', interval
             className={`absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none ${i === current ? 'opacity-100' : 'opacity-0'}`}
           >
             {s.image ? (
-              <img src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img loading="lazy" src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
             ) : (
               <Visual id={s.id} className="absolute inset-0 h-full w-full" iconSize={140} />
             )}

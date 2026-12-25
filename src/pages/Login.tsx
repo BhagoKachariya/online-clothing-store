@@ -60,7 +60,7 @@ export default function Login() {
     <div className="container-page py-14 sm:py-20">
       <div className="mx-auto grid max-w-4xl items-stretch gap-0 overflow-hidden rounded-xl border border-ink/10 bg-cream-50 md:grid-cols-2">
         <div className="relative h-[600px]">
-          <img src="/images/clothing-banners/hero-1-new-collection.jpg" alt="Clothing store" className="absolute inset-0 h-full w-full object-cover" />
+          <img loading="lazy" src="/images/clothing-banners/hero-1-new-collection.jpg" alt="Clothing store" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="h-[600px] p-6 sm:p-8">
           <div className="mb-8 text-center">
