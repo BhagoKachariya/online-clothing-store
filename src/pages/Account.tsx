@@ -1,8 +1,9 @@
-import { ChangeEvent, FormEvent, useMemo, useRef, useState } from 'react'
+import { ChangeEvent, FormEvent, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import {
-  AlertCircle, Camera, Check, ChevronRight, Heart, LifeBuoy, LogOut, Mail, MapPin, Package,
-  Pencil, Phone, RotateCcw, Ruler, ShoppingBag, Trash2, UserRound, Wallet,
+  AlertCircle, ArrowRight, Camera, Check, ChevronRight, Heart, LifeBuoy, LogOut, Mail,
+  MapPin, Package, Pencil, Phone, Receipt, RefreshCw, RotateCcw, Ruler, ShoppingBag,
+  Trash2, Truck, UserRound, Wallet,
 } from 'lucide-react'
 import { useCustomerAuth } from '../context/CustomerAuthContext'
 import { useWishlist } from '../context/WishlistContext'
@@ -16,15 +17,8 @@ import Visual from '../components/Visual'
 import type { Order } from '../types'
 
 type FilterKey = 'all' | 'active' | 'delivered' | 'closed'
-type AvatarSize = 'sm' | 'md' | 'lg'
 
 const ACTIVE_STATUSES = new Set(['pending', 'paid', 'packed', 'shipped'])
-
-const AVATAR_SIZES: Record<AvatarSize, string> = {
-  sm: 'h-10 w-10 text-base',
-  md: 'h-16 w-16 text-xl sm:h-20 sm:w-20 sm:text-2xl',
-  lg: 'h-20 w-20 text-2xl sm:h-24 sm:w-24 sm:text-3xl',
-}
 
 function initialsOf(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean)
@@ -32,29 +26,23 @@ function initialsOf(name: string) {
   return parts.slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'U'
 }
 
-function Avatar({ name, avatar, size = 'md' }: { name: string; avatar?: string; size?: AvatarSize }) {
-  const base = `${AVATAR_SIZES[size]} shrink-0 rounded-full border border-ink/15`
+function Avatar({ name, avatar, size = 'md' }: { name: string; avatar?: string; size?: 'sm' | 'md' | 'lg' }) {
+  const base = 'shrink-0 rounded-full border border-ink/15 bg-cream font-serif tracking-wide text-ink'
+  const sizes = {
+    sm: 'h-10 w-10 text-base',
+    md: 'h-16 w-16 text-xl sm:h-20 sm:w-20 sm:text-2xl',
+    lg: 'h-20 w-20 text-2xl sm:h-24 sm:w-24 sm:text-3xl',
+  }[size]
   if (avatar) {
-    return <img loading="lazy" src={avatar} alt={`${name}'s profile photo`} className={`${base} bg-cream-200 object-cover`} />
+    return <img loading="lazy" src={avatar} alt={`${name}'s profile photo`} className={`${base} ${sizes} object-cover`} />
   }
-  return (
-    <span aria-hidden="true" className={`${base} flex items-center justify-center bg-cream font-serif tracking-wide text-ink`}>
-      {initialsOf(name)}
-    </span>
-  )
+  return <span aria-hidden="true" className={`${base} ${sizes} flex items-center justify-center bg-cream`}>{initialsOf(name)}</span>
 }
 
-/** Reads an image file, centre-crops it to a square and returns a small JPEG data URL. */
 function fileToAvatar(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
-    if (!file.type.startsWith('image/')) {
-      reject(new Error('Please choose an image file (JPG, PNG or WebP).'))
-      return
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      reject(new Error('Image must be smaller than 5 MB.'))
-      return
-    }
+    if (!file.type.startsWith('image/')) { reject(new Error('Please choose an image file (JPG, PNG or WebP).')); return }
+    if (file.size > 5 * 1024 * 1024) { reject(new Error('Image must be smaller than 5 MB.')); return }
     const reader = new FileReader()
     reader.onerror = () => reject(new Error('Could not read that image. Please try another file.'))
     reader.onload = () => {
@@ -66,10 +54,7 @@ function fileToAvatar(file: File): Promise<string> {
         canvas.width = size
         canvas.height = size
         const ctx = canvas.getContext('2d')
-        if (!ctx) {
-          reject(new Error('Could not process that image.'))
-          return
-        }
+        if (!ctx) { reject(new Error('Could not process that image.')); return }
         const side = Math.min(img.width, img.height)
         const sx = (img.width - side) / 2
         const sy = (img.height - side) / 2
@@ -104,6 +89,34 @@ interface ProfileDraft {
   avatar?: string
 }
 
+function StatCard({ label, value, hint, icon: Icon, loading }: { label: string; value: string; hint: string; icon: ElementType; loading?: boolean }) {
+  return (
+    <div className="group rounded-2xl border border-ink/10 bg-cream p-4 transition-colors duration-300 hover:border-ink/20 sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/45">{label}</dt>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/10 bg-cream-50 text-ink/60 transition-colors group-hover:bg-ink group-hover:text-white">
+          <Icon size={16} aria-hidden="true" />
+        </span>
+      </div>
+      <dd className="mt-3 font-serif text-3xl leading-none">{loading ? '—' : value}</dd>
+      <p className="mt-1.5 text-xs text-ink/45">{loading ? 'Loading…' : hint}</p>
+    </div>
+  )
+}
+
+function EmptyState({ title, text, icon: Icon, action }: { title: string; text: string; icon: ElementType; action?: ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-dashed border-ink/15 px-6 py-12 text-center">
+      <span aria-hidden="true" className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink/[0.04] text-ink/45">
+        <Icon size={26} />
+      </span>
+      <h3 className="mt-4 font-serif text-2xl">{title}</h3>
+      <p className="mx-auto mt-1.5 max-w-sm text-sm text-ink/55">{text}</p>
+      {action && <div className="mt-6">{action}</div>}
+    </div>
+  )
+}
+
 export default function Account() {
   const { user, signOut, updateProfile } = useCustomerAuth()
   const settings = useTable('settings')
@@ -122,8 +135,7 @@ export default function Account() {
 
   const mine = useMemo(() => {
     if (!user) return []
-    return [...orders]
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    return [...orders].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   }, [orders, user])
 
   const walletTransactions = useMemo(() => mine
@@ -131,7 +143,7 @@ export default function Account() {
     .map((o) => ({
       id: o.id,
       orderId: o.id,
-      label: `Refund credit Â· Order ${o.number}`,
+      label: `Refund credit · Order ${o.number}`,
       date: o.updatedAt || o.createdAt,
       amount: Number(o.total) || 0,
     }))
@@ -147,6 +159,7 @@ export default function Account() {
     .filter((o) => o.status !== 'cancelled' && o.status !== 'refunded')
     .reduce((sum, o) => sum + (Number(o.total) || 0), 0)
   const walletBalance = walletTransactions.reduce((sum, t) => sum + t.amount, 0)
+  const latestAddress = mine[0]?.address
 
   const filters: { key: FilterKey; label: string; count: number }[] = [
     { key: 'all', label: 'All orders', count: mine.length },
@@ -155,7 +168,6 @@ export default function Account() {
     { key: 'closed', label: 'Cancelled', count: closedCount },
   ]
   const visible = mine.filter((o) => matchesFilter(o, filter))
-  const latestAddress = mine[0]?.address
 
   const openEdit = () => {
     setDraft({ name: user.name, email: user.email, phone: user.phone, avatar: user.avatar })
@@ -200,17 +212,9 @@ export default function Account() {
     if (Object.keys(er).length) return
 
     setSaving(true)
-    const err = await updateProfile({
-      name: draft.name,
-      email: draft.email,
-      phone: draft.phone,
-      avatar: draft.avatar,
-    })
+    const err = await updateProfile({ name: draft.name, email: draft.email, phone: draft.phone, avatar: draft.avatar })
     setSaving(false)
-    if (err) {
-      setDraftErrors({ general: err })
-      return
-    }
+    if (err) { setDraftErrors({ general: err }); return }
     setEditOpen(false)
     toast('Profile updated.')
   }
@@ -237,7 +241,7 @@ export default function Account() {
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/45">My account</p>
                 <h1 className="mt-1 font-serif text-3xl leading-tight sm:text-4xl">Hello, {firstName}</h1>
-                <p className="mt-1.5 text-sm text-ink/55">Manage your details, track orders and check your wallet.</p>
+                <p className="mt-1.5 max-w-xl text-sm text-ink/55">Manage your details, track orders and check your wallet.</p>
               </div>
             </div>
             <button
@@ -250,22 +254,10 @@ export default function Account() {
           </div>
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-ink/10 bg-cream p-4 sm:p-5">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink/45">Orders placed</dt>
-              <dd className="mt-1 font-serif text-3xl">{loading ? 'â€”' : mine.length}</dd>
-            </div>
-            <div className="rounded-xl border border-ink/10 bg-cream p-4 sm:p-5">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink/45">In progress</dt>
-              <dd className="mt-1 font-serif text-3xl">{loading ? 'â€”' : activeCount}</dd>
-            </div>
-            <div className="rounded-xl border border-ink/10 bg-cream p-4 sm:p-5">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink/45">Wallet balance</dt>
-              <dd className="mt-1 font-serif text-3xl">{loading ? 'â€”' : money(walletBalance)}</dd>
-            </div>
-            <div className="rounded-xl border border-ink/10 bg-cream p-4 sm:p-5">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink/45">Total spent</dt>
-              <dd className="mt-1 font-serif text-3xl">{loading ? 'â€”' : money(totalSpent)}</dd>
-            </div>
+            <StatCard label="Orders placed" value={String(mine.length)} hint="Across all time" icon={Package} loading={loading} />
+            <StatCard label="In progress" value={String(activeCount)} hint="Awaiting delivery" icon={Truck} loading={loading} />
+            <StatCard label="Wallet balance" value={money(walletBalance)} hint="Store credit available" icon={Wallet} loading={loading} />
+            <StatCard label="Total spent" value={money(totalSpent)} hint="Completed purchases" icon={Receipt} loading={loading} />
           </dl>
         </div>
       </section>
@@ -273,7 +265,7 @@ export default function Account() {
       <div className="container-page max-w-6xl py-8 sm:py-10">
         <div className="grid items-start gap-6 lg:grid-cols-12">
           <aside className="space-y-6 lg:col-span-4">
-            <section className="rounded-xl border border-ink/10 bg-cream p-5 sm:p-6" aria-labelledby="profile-heading">
+            <section className="rounded-2xl border border-ink/10 bg-cream p-5 sm:p-6" aria-labelledby="profile-heading">
               <div className="flex items-start gap-4">
                 <Avatar name={user.name} avatar={user.avatar} size="md" />
                 <div className="min-w-0 flex-1">
@@ -309,11 +301,7 @@ export default function Account() {
                 </div>
               </dl>
 
-              <button
-                type="button"
-                onClick={openEdit}
-                className="btn-outline mt-5 inline-flex w-full items-center justify-center gap-2 !py-2.5 text-xs"
-              >
+              <button type="button" onClick={openEdit} className="btn-outline mt-5 inline-flex w-full items-center justify-center gap-2 !py-2.5 text-xs">
                 <Pencil size={14} aria-hidden="true" /> Edit profile
               </button>
 
@@ -332,7 +320,7 @@ export default function Account() {
               )}
             </section>
 
-            <section className="rounded-xl border border-ink/10 bg-cream p-3 sm:p-4" aria-labelledby="quick-links-heading">
+            <section className="rounded-2xl border border-ink/10 bg-cream p-3 sm:p-4" aria-labelledby="quick-links-heading">
               <h2 id="quick-links-heading" className="px-2 pb-2 pt-1 text-sm font-semibold uppercase tracking-wider text-ink/55">Quick links</h2>
               <ul>
                 {quickLinks.map(({ to, label, meta, Icon }) => (
@@ -356,8 +344,10 @@ export default function Account() {
             </section>
 
             {(settings.supportEmail || settings.supportPhone) && (
-              <section className="rounded-xl border border-ink/10 bg-cream-50 p-5" aria-labelledby="help-heading">
-                <h2 id="help-heading" className="font-serif text-xl">Need a hand?</h2>
+              <section className="rounded-2xl border border-ink/10 bg-cream-50 p-5" aria-labelledby="help-heading">
+                <h2 id="help-heading" className="flex items-center gap-2 font-serif text-xl">
+                  <LifeBuoy size={18} aria-hidden="true" /> Customer support
+                </h2>
                 <p className="mt-1 text-sm text-ink/55">Our team can help with sizing, orders or returns.</p>
                 <div className="mt-3 space-y-2 text-sm">
                   {settings.supportEmail && (
@@ -371,15 +361,18 @@ export default function Account() {
                     </a>
                   )}
                 </div>
+                <Link to="/contact" className="mt-4 inline-flex items-center gap-1 text-xs font-medium underline-offset-4 hover:underline">
+                  Contact support <ArrowRight size={13} aria-hidden="true" />
+                </Link>
               </section>
             )}
           </aside>
 
           <main className="space-y-6 lg:col-span-8">
-            <section className="rounded-xl border border-ink/10 bg-cream p-5 sm:p-6" aria-labelledby="orders-heading">
+            <section className="rounded-2xl border border-ink/10 bg-cream p-5 sm:p-6" aria-labelledby="orders-heading">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h2 id="orders-heading" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink/55">
-                  <Package size={15} aria-hidden="true" /> Your orders
+                  <Package size={15} aria-hidden="true" /> My orders
                 </h2>
                 {!loading && mine.length > 0 && (
                   <button
@@ -412,9 +405,9 @@ export default function Account() {
 
               {loading ? (
                 <div aria-busy="true" aria-live="polite" className="space-y-4">
-                  <span className="sr-only">Loading your ordersâ€¦</span>
+                  <span className="sr-only">Loading your orders…</span>
                   {[0, 1].map((i) => (
-                    <div key={i} className="animate-pulse rounded-xl border border-ink/10 p-4">
+                    <div key={i} className="animate-pulse rounded-2xl border border-ink/10 p-4">
                       <div className="flex items-center justify-between gap-3">
                         <div className="h-4 w-24 rounded bg-ink/10" />
                         <div className="h-5 w-20 rounded bg-ink/10" />
@@ -430,7 +423,7 @@ export default function Account() {
                   ))}
                 </div>
               ) : error ? (
-                <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-5 py-8 text-center">
+                <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-5 py-8 text-center">
                   <AlertCircle size={24} className="mx-auto text-red-700" aria-hidden="true" />
                   <p className="mt-2 font-medium text-red-900">We couldn't load your orders</p>
                   <p className="mt-1 text-sm text-red-800/80">{error}</p>
@@ -439,31 +432,21 @@ export default function Account() {
                   </button>
                 </div>
               ) : visible.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-ink/15 px-6 py-12 text-center">
-                  <span aria-hidden="true" className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink/[0.04] text-ink/45">
-                    <Package size={26} />
-                  </span>
-                  <h3 className="mt-4 font-serif text-2xl">
-                    {filter === 'all' ? 'No orders yet' : 'No orders in this view'}
-                  </h3>
-                  <p className="mx-auto mt-1.5 max-w-sm text-sm text-ink/55">
-                    {filter === 'all'
-                      ? "You haven't placed any orders with this email yet. When you do, they'll appear here with live status updates."
-                      : 'Try another filter to see the rest of your order history.'}
-                  </p>
-                  {filter === 'all' ? (
-                    <Link to="/collections" className="btn mt-6">Start shopping</Link>
-                  ) : (
-                    <button type="button" onClick={() => setFilter('all')} className="btn-outline mt-6">View all orders</button>
-                  )}
-                </div>
+                <EmptyState
+                  title={filter === 'all' ? 'No orders yet' : 'No orders in this view'}
+                  text={filter === 'all'
+                    ? "You haven't placed any orders with this email yet. When you do, they'll appear here with live status updates."
+                    : 'Try another filter to see the rest of your order history.'}
+                  icon={Package}
+                  action={filter === 'all' ? <Link to="/collections" className="btn">Start shopping</Link> : <button type="button" onClick={() => setFilter('all')} className="btn-outline">View all orders</button>}
+                />
               ) : (
                 <div className="space-y-4">
                   {visible.map((o) => {
                     const items = o.items ?? []
                     const units = items.reduce((n, it) => n + it.qty, 0)
                     return (
-                      <article key={o.id} className="overflow-hidden rounded-xl border border-ink/10">
+                      <article key={o.id} className="overflow-hidden rounded-2xl border border-ink/10">
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/10 px-4 py-3.5 sm:px-5">
                           <div>
                             <h3 className="text-sm font-semibold">{o.number}</h3>
@@ -484,8 +467,8 @@ export default function Account() {
                               <div className="min-w-0 flex-1">
                                 <p className="truncate text-sm font-medium">{it.name}</p>
                                 <p className="mt-0.5 text-xs text-ink/55">
-                                  {[it.colour, it.size].filter(Boolean).join(' Â· ')}
-                                  {(it.colour || it.size) ? ' Â· ' : ''}Qty {it.qty}
+                                  {[it.colour, it.size].filter(Boolean).join(' · ')}
+                                  {(it.colour || it.size) ? ' · ' : ''}Qty {it.qty}
                                 </p>
                               </div>
                               <p className="shrink-0 text-sm font-medium">{money(it.unitPrice * it.qty)}</p>
@@ -495,7 +478,7 @@ export default function Account() {
 
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 bg-cream-50 px-4 py-3 sm:px-5">
                           <p className="text-sm">
-                            <span className="text-ink/55">{units} item{units === 1 ? '' : 's'} Â· Total </span>
+                            <span className="text-ink/55">{units} item{units === 1 ? '' : 's'} · Total </span>
                             <span className="font-semibold">{money(o.total)}</span>
                           </p>
                           <Link
@@ -513,14 +496,14 @@ export default function Account() {
               )}
             </section>
 
-            <section className="rounded-xl border border-ink/10 bg-cream p-5 sm:p-6" aria-labelledby="wallet-heading">
+            <section className="rounded-2xl border border-ink/10 bg-cream p-5 sm:p-6" aria-labelledby="wallet-heading">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 id="wallet-heading" className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink/55">
                     <Wallet size={15} aria-hidden="true" /> Wallet
                   </h2>
                   <p className="mt-3 text-xs text-ink/45">Available store credit</p>
-                  <p className="mt-0.5 font-serif text-3xl">{loading ? 'â€”' : money(walletBalance)}</p>
+                  <p className="mt-0.5 font-serif text-3xl">{loading ? '—' : money(walletBalance)}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-cream-50 px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-ink/55">
                   <Wallet size={12} aria-hidden="true" /> Store credit
@@ -545,21 +528,17 @@ export default function Account() {
                     ))}
                   </div>
                 ) : walletTransactions.length === 0 ? (
-                  <div className="mt-3 rounded-lg border border-dashed border-ink/15 px-4 py-8 text-center">
-                    <span aria-hidden="true" className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-ink/[0.04] text-ink/40">
-                      <Wallet size={20} />
-                    </span>
-                    <p className="mt-2.5 text-sm font-medium">Your wallet is empty</p>
-                    <p className="mx-auto mt-1 max-w-xs text-xs text-ink/50">
-                      Refund credits for returned or cancelled orders will appear here automatically.
-                    </p>
-                  </div>
+                  <EmptyState
+                    title="Your wallet is empty"
+                    text="Refund credits for returned or cancelled orders will appear here automatically."
+                    icon={Wallet}
+                  />
                 ) : (
                   <ul className="mt-2 divide-y divide-ink/5">
                     {walletTransactions.map((t) => (
                       <li key={t.id} className="flex items-center justify-between gap-3 py-3">
                         <div className="flex min-w-0 items-center gap-3">
-                          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-50 text-green-700">
+                          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream-200 text-ink/70">
                             <RotateCcw size={15} />
                           </span>
                           <div className="min-w-0">
@@ -568,7 +547,7 @@ export default function Account() {
                           </div>
                         </div>
                         <div className="shrink-0 text-right">
-                          <p className="text-sm font-semibold text-green-700">+{money(t.amount)}</p>
+                          <p className="text-sm font-semibold text-ink">+{money(t.amount)}</p>
                           <Link to={`/order/${t.orderId}`} className="text-xs text-ink/50 underline hover:text-ink">View order</Link>
                         </div>
                       </li>
@@ -581,7 +560,9 @@ export default function Account() {
         </div>
       </div>
 
-      <div className="container-page pb-12"><ChangePassword /></div>
+      <div className="container-page max-w-6xl pb-12">
+        <ChangePassword />
+      </div>
 
       <Modal
         open={editOpen}
@@ -594,7 +575,7 @@ export default function Account() {
               Cancel
             </button>
             <button type="submit" form="edit-profile-form" disabled={saving || avatarBusy} className="btn inline-flex items-center gap-1.5 !px-4 !py-2 text-xs">
-              <Check size={14} aria-hidden="true" /> {saving ? 'Savingâ€¦' : 'Save changes'}
+              <Check size={14} aria-hidden="true" /> {saving ? 'Saving…' : 'Save changes'}
             </button>
           </>
         )}
@@ -625,7 +606,7 @@ export default function Account() {
                   disabled={avatarBusy}
                   className="btn-outline inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs"
                 >
-                  <Camera size={13} aria-hidden="true" /> {avatarBusy ? 'Processingâ€¦' : draft.avatar ? 'Change photo' : 'Upload photo'}
+                  <Camera size={13} aria-hidden="true" /> {avatarBusy ? 'Processing…' : draft.avatar ? 'Change photo' : 'Upload photo'}
                 </button>
                 {draft.avatar && (
                   <button
@@ -699,4 +680,3 @@ export default function Account() {
     </div>
   )
 }
-

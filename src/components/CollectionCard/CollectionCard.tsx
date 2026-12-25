@@ -13,7 +13,7 @@ export default function CollectionCard({ c }: { c: Collection }) {
       to={`/collections/${c.id}`}
       className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
     >
-      <div className="relative overflow-hidden border border-ink/10 bg-cream-200">
+      <div className="relative overflow-hidden rounded-2xl border border-ink/10 bg-cream-200 shadow-sm transition-shadow duration-500 group-hover:shadow-lg">
         {c.imageFile
           ? <img src={`${import.meta.env.BASE_URL}${c.imageFile}`} alt={c.title} loading="lazy" className={imgCls} />
           : <Visual id={c.image} className={imgCls} iconSize={64} />}
@@ -34,10 +34,10 @@ export default function CollectionCard({ c }: { c: Collection }) {
             <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ink/55">{c.description}</p>
           )}
         </div>
-        <span
-          aria-hidden="true"
-          className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center border border-ink/15 text-ink/65 transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white motion-reduce:transition-none"
-        >
+          <span
+            aria-hidden="true"
+            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink/65 transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white motion-reduce:transition-none"
+          >
           <ArrowRight
             size={14}
             className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
