@@ -17,7 +17,7 @@ export default function Footer() {
   const payments = site.footerPayments || (settings.paymentMethods ?? []).join(' Â· ')
 
   return (
-    <footer className="border-t border-ink/10 bg-cream-200 pt-14">
+    <footer className="mt-auto border-t border-ink/10 bg-cream-200 pt-14">
       <div className="container-page grid gap-10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-serif text-3xl tracking-[0.2em]">{settings.storeName.toUpperCase()}</p>

@@ -48,7 +48,7 @@ function PublicLayout() {
     return () => window.clearTimeout(t)
   }, [pathname, hash])
   return (
-    <div className="storefront">
+    <div className="storefront flex min-h-screen flex-col">
       <AnnouncementBar />
       <Header />
       <main>

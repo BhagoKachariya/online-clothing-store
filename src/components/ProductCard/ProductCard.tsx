@@ -41,7 +41,7 @@ export default function ProductCard({ product: p, showWishlist = true }: { produ
   }
 
   return (
-    <article className="group">
+    <article className="group flex h-full flex-col">
       <div className="relative overflow-hidden">
         <Link to={`/products/${p.id}`} aria-label={p.name} className="group/img relative block aspect-[4/5] w-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
           <Visual
@@ -74,11 +74,11 @@ export default function ProductCard({ product: p, showWishlist = true }: { produ
           </button>
         )}
       </div>
-      <div className="pt-3 text-center">
+      <div className="flex flex-1 flex-col pt-3 text-center">
         <Link to={`/products/${p.id}`} className="block text-sm hover:underline md:text-base">{p.name}</Link>
-        <p className="mt-1 text-sm">
+        <p className="mt-auto pt-1 text-sm">
           {onSale && <s className="mr-2 text-ink/50">{money(p.compareAt)}</s>}
-          <span className={onSale ? 'text-sale' : ''}>{money(p.price)}</span>
+          <span className={`text-2xl font-bold ${onSale ? 'text-sale' : ''}`}>{money(p.price)}</span>
         </p>
         {picking && p.inStock ? (
           <div className="mt-3 rounded-lg border border-ink/15 bg-cream-50 p-3 text-left">

@@ -13,6 +13,7 @@ import { useProducts } from '../context/ProductsAdminContext'
 import { useToast } from '../components/Admin/ui'
 import { useFlash } from '../hooks/useAddFeedback'
 import ProductGrid from '../components/ProductGrid/ProductGrid'
+import ImageMagnifier from '../components/ImageMagnifier/ImageMagnifier'
 import Visual from '../components/Visual'
 import SizeGuide from '../components/SizeGuide/SizeGuide'
 import ScrollReveal from '../components/ScrollReveal/ScrollReveal'
@@ -154,8 +155,24 @@ export default function ProductDetails() {
             className="group relative block w-full cursor-zoom-in overflow-hidden rounded text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
             onClick={() => setLightbox(true)}
           >
-            <Visual key={p.images[img]} id={p.images[img]} className={`aspect-square w-full animate-product-image motion-reduce:animate-none`} iconSize={120} />
+            <ImageMagnifier className="aspect-square w-full">
+              <Visual
+                key={p.images[img]}
+                id={p.images[img]}
+                className={`aspect-square w-full animate-product-image motion-reduce:animate-none`}
+                iconSize={120}
+              />
+            </ImageMagnifier>
             <span className="absolute bottom-3 left-3 rounded-full bg-ink/80 px-3 py-1 text-xs text-white">Click to zoom</span>
+            <button
+              type="button"
+              aria-label={has(p.id) ? `Remove ${p.name} from wishlist` : `Add ${p.name} to wishlist`}
+              aria-pressed={has(p.id)}
+              onClick={(e) => { e.stopPropagation(); toggle(p.id) }}
+              className="absolute bottom-3 right-3 rounded-full bg-cream/90 p-2 transition hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <Heart size={20} fill={has(p.id) ? '#c8102e' : 'none'} color={has(p.id) ? '#c8102e' : '#121212'} />
+            </button>
           </button>
           <div className="mt-3 grid grid-cols-4 gap-3">
             {p.images.map((im, i) => (
@@ -174,7 +191,7 @@ export default function ProductDetails() {
         </div>
         <div>
           <p className="text-sm text-ink/60">{p.category}</p>
-          <h1 className="mt-1 text-4xl">{p.name}</h1>
+          <h1 className="mt-1 text-4xl text-left">{p.name}</h1>
           <p className="mt-3 flex flex-wrap items-center gap-3 text-xl">
             {sale && <s className="text-ink/50">{money(p.compareAt)}</s>}<span className={sale ? 'text-sale' : ''}>{money(p.price)}</span>
             {sale && <span className="bg-sale px-2 py-0.5 text-xs text-white">{discountPct}% off</span>}
@@ -201,9 +218,6 @@ export default function ProductDetails() {
           <div className="flex flex-col gap-3">
             <button type="button" className="btn-outline w-full" disabled={!p.inStock} onClick={() => { add(p, qty, colour, size); flash() }}>{!p.inStock ? 'Sold out' : added ? 'Added âœ“' : 'Add to cart'}</button>
             <button type="button" className="btn w-full" disabled={!p.inStock} onClick={() => { add(p, qty, colour, size); navigate('/cart') }}>Buy now</button>
-            <button type="button" aria-pressed={has(p.id)} className="flex items-center justify-center gap-2 py-2 text-sm underline" onClick={toggleHeart}>
-              <Heart size={16} fill={has(p.id) ? '#c8102e' : 'none'} color={has(p.id) ? '#c8102e' : '#121212'} className={`transition-transform duration-200 motion-reduce:transition-none ${heartPop ? 'scale-125' : 'scale-100'}`} />{has(p.id) ? 'Remove from wishlist' : 'Add to wishlist'}
-            </button>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">

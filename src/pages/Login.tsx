@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Eye, EyeOff } from 'lucide-react'
 import { useCustomerAuth } from '../context/CustomerAuthContext'
 import { useTable } from '../hooks/useTable'
 import { useSite } from '../hooks/useHome'
@@ -17,6 +18,8 @@ export default function Login() {
 
   const [mode, setMode] = useState<Mode>('signin')
   const [step, setStep] = useState(0)
+  const [showPass, setShowPass] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
 
@@ -97,10 +100,15 @@ export default function Login() {
                   <input id="user-email" type="email" value={form.email} onChange={(e) => set('email', e.target.value)} className={inputCls('email')} placeholder="you@example.com" autoComplete="email" />
                   {err('email')}
                 </div>
-                <div>
+                  <div>
                   <label htmlFor="user-password" className="mb-1 block text-sm">Password</label>
-                  <input id="user-password" type="password" value={form.password} onChange={(e) => set('password', e.target.value)} className={inputCls('password')}
-                    placeholder="••••••••" autoComplete="current-password" />
+                  <div className="relative">
+                    <input id="user-password" type={showPass ? 'text' : 'password'} value={form.password} onChange={(e) => set('password', e.target.value)} className={`${inputCls('password')} pr-10`}
+                      placeholder="••••••••" autoComplete="current-password" />
+                    <button type="button" onClick={() => setShowPass((v) => !v)} aria-label={showPass ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/50 hover:text-ink">
+                      {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
                   {err('password')}
                 </div>
               </>
@@ -123,9 +131,14 @@ export default function Login() {
                   {err('email')}
                 </div>
                 <div>
-                  <label htmlFor="user-phone" className="mb-1 block text-sm">Phone number</label>
-                  <input id="user-phone" type="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} className={inputCls('phone')} placeholder="98765 43210" autoComplete="tel" />
-                  {err('phone')}
+                  <label htmlFor="user-password" className="mb-1 block text-sm">Password</label>
+                  <div className="relative">
+                    <input id="user-password" type={showPass ? 'text' : 'password'} value={form.password} onChange={(e) => set('password', e.target.value)} className={`${inputCls('password')} pr-10`} placeholder="••••••••" autoComplete="current-password" />
+                    <button type="button" onClick={() => setShowPass((v) => !v)} aria-label={showPass ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/50 hover:text-ink">
+                      {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                  {err('password')}
                 </div>
                 <div className="flex gap-2">
                   <button type="button" className="btn w-full py-3" onClick={() => setStep(0)}>Back</button>
@@ -137,13 +150,23 @@ export default function Login() {
               <>
                 <div>
                   <label htmlFor="user-password" className="mb-1 block text-sm">Password</label>
-                  <input id="user-password" type="password" value={form.password} onChange={(e) => set('password', e.target.value)} className={inputCls('password')}
-                    placeholder="At least 8 characters" autoComplete="new-password" />
+                  <div className="relative">
+                    <input id="user-password" type={showPass ? 'text' : 'password'} value={form.password} onChange={(e) => set('password', e.target.value)} className={`${inputCls('password')} pr-10`}
+                      placeholder="At least 8 characters" autoComplete="new-password" />
+                    <button type="button" onClick={() => setShowPass((v) => !v)} aria-label={showPass ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/50 hover:text-ink">
+                      {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
                   {err('password')}
                 </div>
                 <div>
                   <label htmlFor="user-confirm" className="mb-1 block text-sm">Confirm password</label>
-                  <input id="user-confirm" type="password" value={form.confirm} onChange={(e) => set('confirm', e.target.value)} className={inputCls('confirm')} placeholder="Re-enter your password" autoComplete="new-password" />
+                  <div className="relative">
+                    <input id="user-confirm" type={showConfirm ? 'text' : 'password'} value={form.confirm} onChange={(e) => set('confirm', e.target.value)} className={`${inputCls('confirm')} pr-10`} placeholder="Re-enter your password" autoComplete="new-password" />
+                    <button type="button" onClick={() => setShowConfirm((v) => !v)} aria-label={showConfirm ? 'Hide password' : 'Show password'} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/50 hover:text-ink">
+                      {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
                   {err('confirm')}
                 </div>
                 {errors.general && <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{errors.general}</p>}
