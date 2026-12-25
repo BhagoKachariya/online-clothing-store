@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { onDataChange } from '../lib/api'
 
 export interface PaginatedData {
   items: any[]
@@ -7,11 +8,6 @@ export interface PaginatedData {
   pages: number
 }
 
-/**
- * Server-side pagination hook. `fetchPage` should call the API with the given
- * page number (plus any filters the page captures) and return
- * { items, total, page, pages } from the backend.
- */
 export function usePaginatedTable(
   fetchPage: (page: number) => Promise<PaginatedData>,
   limit = 10
@@ -30,6 +26,14 @@ export function usePaginatedTable(
     })()
     return () => { cancelled = true }
   }, [page, fetchPage])
+
+  // Reload when any mutation happens (move, visible toggle, etc.)
+  useEffect(() => {
+    const off = onDataChange(() => {
+      fetchRef.current(page).then((d) => setData(d)).catch(() => {})
+    })
+    return off
+  }, [page])
 
   const goTo = useCallback((p: number) => {
     setPage(Math.max(1, Math.min(data.pages, p)))

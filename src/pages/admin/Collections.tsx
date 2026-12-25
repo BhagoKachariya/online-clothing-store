@@ -82,14 +82,16 @@ export default function CollectionsAdmin() {
               </thead>
               <tbody>
                 {sorted.map((c, i) => {
+                  const offset = (page - 1) * PAGE_SIZE
+                  const globalI = offset + i
                   const count = products.filter((p) => p.collection === c.id && (p.status ?? 'active') === 'active').length
                   const visible = c.visible !== false
                   return (
                     <tr key={c.id} className="border-b border-ink/5 last:border-0 hover:bg-ink/[0.02]">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
-                          <button type="button" disabled={i === 0} onClick={() => db.collections.move(c.id, -1)} aria-label={`Move ${c.title} up`} className={orderBtn}><ArrowUp size={13} /></button>
-                          <button type="button" disabled={i === sorted.length - 1} onClick={() => db.collections.move(c.id, 1)} aria-label={`Move ${c.title} down`} className={orderBtn}><ArrowDown size={13} /></button>
+                          <button type="button" disabled={globalI === 0} onClick={() => db.collections.move(c.id, -1)} aria-label={`Move ${c.title} up`} className={orderBtn}><ArrowUp size={13} /></button>
+                          <button type="button" disabled={globalI === total - 1} onClick={() => db.collections.move(c.id, 1)} aria-label={`Move ${c.title} down`} className={orderBtn}><ArrowDown size={13} /></button>
                         </div>
                       </td>
                       <td className="px-4 py-3">
