@@ -55,7 +55,7 @@ export default function AdminLogin() {
     <main className="flex min-h-screen items-center justify-center bg-[#f6f4f0] px-5 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <img src={logo} alt={settings.storeName} className="mx-auto block h-14 w-auto" />
+          <img src={logo} alt={settings.storeName} className="mx-auto block h-18 w-auto sm:h-20" />
           <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-ink/45">Admin panel</p>
         </div>
         <div className="rounded-none border border-ink/15 border-t-2 border-t-ink bg-white p-6 sm:p-8">

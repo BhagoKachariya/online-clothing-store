@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Copy, Edit2, Package, Plus, Search, Trash2 } from 'lucide-react'
 import { useTable } from '../../hooks/useTable'
+import { usePaginatedTable } from '../../hooks/usePaginatedTable'
 import { db } from '../../lib/db'
 import { money } from '../../lib/format'
+import { api } from '../../lib/api'
 import {
   Badge, Card, Confirm, EmptyState, PageHeader, Pagination, btnOutline, btnPrimary, cx, iconBtn, iconBtnDanger, inputSm,
   productStatusLabel, productStatusTone, useToast,
@@ -16,7 +18,6 @@ type SortKey = 'newest' | 'name' | 'price-asc' | 'price-desc' | 'stock-asc'
 const PAGE_SIZE = 8
 
 export default function Products() {
-  const products = useTable('products')
   const collections = useTable('collections')
   const settings = useTable('settings')
   const navigate = useNavigate()
@@ -26,32 +27,22 @@ export default function Products() {
   const [status, setStatus] = useState<'all' | 'active' | 'draft' | 'archived'>('all')
   const [collection, setCollection] = useState('all')
   const [sort, setSort] = useState<SortKey>('newest')
-  const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [confirm, setConfirm] = useState<{ ids: string[]; label: string } | null>(null)
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    const list = products.filter((p) => {
-      if (q && ![p.name, p.sku ?? '', p.category, p.collection].join(' ').toLowerCase().includes(q)) return false
-      if (status !== 'all' && (p.status ?? 'active') !== status) return false
-      if (collection !== 'all' && p.collection !== collection) return false
-      return true
-    })
-    const sorted = [...list]
-    switch (sort) {
-      case 'name': sorted.sort((a, b) => a.name.localeCompare(b.name)); break
-      case 'price-asc': sorted.sort((a, b) => a.price - b.price); break
-      case 'price-desc': sorted.sort((a, b) => b.price - a.price); break
-      case 'stock-asc': sorted.sort((a, b) => a.stock - b.stock); break
-      default: sorted.sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
-    }
-    return sorted
-  }, [products, search, status, collection, sort])
+  const fetchPage = useCallback(
+    (page: number) => api.products.list({
+      status: status !== 'all' ? status : undefined,
+      collection: collection !== 'all' ? collection : undefined,
+      search: search.trim() || undefined,
+      sort, page, limit: PAGE_SIZE,
+    }),
+    [status, collection, search, sort]
+  )
+  const productsPage = usePaginatedTable(fetchPage, PAGE_SIZE)
 
-  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const current = Math.min(page, pages)
-  const shown = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
+  const { items: products, total, page, pages, setPage } = productsPage
+  const shown = products
   const allOnPageSelected = shown.length > 0 && shown.every((p) => selected.has(p.id))
 
   const resetFilters = () => { setSearch(''); setStatus('all'); setCollection('all'); setSort('newest'); setPage(1) }
@@ -86,7 +77,7 @@ export default function Products() {
 
   return (
     <div>
-      <PageHeader title="Products" subtitle={`${products.length} products · ${products.filter((p) => (p.status ?? 'active') === 'active').length} active`}>
+      <PageHeader title="Products" subtitle={`${total} products · ${products.filter((p) => (p.status ?? 'active') === 'active').length} active`}>
         <Link to="/admin/products/new" className={btnPrimary}><Plus size={14} aria-hidden="true" /> Add product</Link>
       </PageHeader>
 
@@ -134,8 +125,8 @@ export default function Products() {
 
       <Card className="overflow-hidden">
         {shown.length === 0 ? (
-          <EmptyState icon={<Package size={30} />} title={products.length === 0 ? 'No products yet' : 'No products match these filters'}
-            text={products.length === 0 ? 'Add your first product to start selling.' : 'Try clearing the search or filters.'}
+          <EmptyState icon={<Package size={30} />} title={total === 0 ? 'No products yet' : 'No products match these filters'}
+            text={total === 0 ? 'Add your first product to start selling.' : 'Try clearing the search or filters.'}
             action={anyFilter
               ? <button type="button" onClick={resetFilters} className={btnOutline}>Clear filters</button>
               : <Link to="/admin/products/new" className={btnPrimary}>Add product</Link>} />
@@ -198,7 +189,7 @@ export default function Products() {
       </Card>
 
       <div className="mt-4">
-        <Pagination page={current} pages={pages} total={filtered.length} onChange={setPage} />
+        <Pagination page={page} pages={pages} total={total} onChange={setPage} />
       </div>
 
       <Confirm open={!!confirm} title="Delete product" danger

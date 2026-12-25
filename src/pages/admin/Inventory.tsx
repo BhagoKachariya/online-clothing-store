@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Boxes, Minus, Plus, Search } from 'lucide-react'
 import { useTable } from '../../hooks/useTable'
+import { usePaginatedTable } from '../../hooks/usePaginatedTable'
 import { db } from '../../lib/db'
-import { Badge, Card, EmptyState, PageHeader, StatCard, btnOutline, cx, inputSm, useToast } from '../../components/Admin/ui'
+import { Badge, Card, EmptyState, PageHeader, Pagination, StatCard, btnOutline, cx, inputSm, useToast } from '../../components/Admin/ui'
+import { api } from '../../lib/api'
 
 interface Row {
   productId: string
@@ -19,8 +21,9 @@ type SortKey = 'stock-asc' | 'stock-desc' | 'name'
 
 const adjustBtn = 'inline-flex items-center justify-center rounded-none border border-ink/20 p-1.5 text-xs transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-ink/20 disabled:hover:bg-transparent disabled:hover:text-ink motion-reduce:transition-none'
 
+const PAGE_SIZE = 12
+
 export default function Inventory() {
-  const products = useTable('products')
   const settings = useTable('settings')
   const { toast } = useToast()
   const [search, setSearch] = useState('')
@@ -30,6 +33,15 @@ export default function Inventory() {
 
   const threshold = settings.lowStockThreshold
 
+  const fetchPage = useCallback(
+    (page: number) => api.products.list({ page, limit: PAGE_SIZE }),
+    []
+  )
+  const productsPage = usePaginatedTable(fetchPage, PAGE_SIZE)
+
+  const { items: products, total, page, pages, setPage } = productsPage
+
+  // Flatten variants of the products on the current page.
   const rows = useMemo(() => {
     const out: Row[] = []
     for (const p of products) {
@@ -61,7 +73,7 @@ export default function Inventory() {
   const outOfStock = rows.filter((r) => r.stock === 0).length
   const lowCount = rows.filter((r) => r.stock > 0 && r.stock <= threshold).length
   const anyFilter = search.trim() !== '' || lowOnly
-  const clear = () => { setSearch(''); setLowOnly(false) }
+  const clear = () => { setSearch(''); setLowOnly(false); setPage(1) }
 
   const adjust = (r: Row, delta: number) => {
     db.inventory.adjust(r.productId, r.variantId, delta)
@@ -86,12 +98,12 @@ export default function Inventory() {
         <div className="flex flex-col gap-2 md:flex-row md:items-center">
           <div className="relative min-w-0 flex-1">
             <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" aria-hidden="true" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search product, SKU or variant…" aria-label="Search inventory"
+            <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1) }} placeholder="Search product, SKU or variant…" aria-label="Search inventory"
               className={cx(inputSm, 'pl-9')} />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex cursor-pointer items-center gap-2 text-sm">
-              <input type="checkbox" className="h-4 w-4 cursor-pointer accent-ink" checked={lowOnly} onChange={(e) => setLowOnly(e.target.checked)} />
+              <input type="checkbox" className="h-4 w-4 cursor-pointer accent-ink" checked={lowOnly} onChange={(e) => { setLowOnly(e.target.checked); setPage(1) }} />
               Low / out of stock only
             </label>
             <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} aria-label="Sort inventory" className={cx(inputSm, 'md:w-auto')}>
@@ -154,7 +166,11 @@ export default function Inventory() {
           </div>
         )}
       </Card>
-      <p className="mt-3 text-xs text-ink/50">Changes are saved immediately. Archived products are excluded; edit a product to change its status.</p>
+      <p className="mt-3 text-xs text-ink/50">Changes are saved immediately. Archived products are excluded; edit a product to change its status. Products are paged server-side; variants shown belong to the products on the current page.</p>
+
+      <div className="mt-4">
+        <Pagination page={page} pages={pages} total={total} onChange={setPage} />
+      </div>
     </div>
   )
 }

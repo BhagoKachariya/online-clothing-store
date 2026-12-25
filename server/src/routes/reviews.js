@@ -8,12 +8,21 @@ const router = express.Router()
 
 router.get('/', optionalAdmin, async (req, res) => {
   try {
-    const { productId, status } = req.query
+    const { productId, status, page, limit } = req.query
     const filter = {}
     if (productId) filter.productId = String(productId)
     if (!req.user) filter.status = 'approved'
     else if (status) filter.status = String(status)
-    res.json(await Review.find(filter).sort({ createdAt: -1 }))
+    const lim = Number(limit || 50)
+    const skip = page != null ? (Number(page) - 1) * lim : 0
+    const [items, total] = await Promise.all([
+      Review.find(filter).sort({ createdAt: -1 }).skip(skip).limit(lim),
+      Review.countDocuments(filter),
+    ])
+    if (page != null) {
+      return res.json({ items, total, page: Number(page), pages: Math.max(1, Math.ceil(total / lim)) })
+    }
+    res.json(items)
   } catch (err) {
     res.status(400).json({ error: err.message })
   }

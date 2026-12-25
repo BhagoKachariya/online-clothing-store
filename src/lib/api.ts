@@ -74,12 +74,13 @@ export const api = {
 
   // ---- products ----
   products: {
-    list: (params?: { status?: string; collection?: string; search?: string; limit?: number }) => {
+    list: (params?: { status?: string; collection?: string; search?: string; sort?: string; page?: number; limit?: number }) => {
       const qs = new URLSearchParams()
       if (params?.status) qs.set('status', params.status)
       if (params?.collection) qs.set('collection', params.collection)
       if (params?.search) qs.set('search', params.search)
-      if (params?.limit) qs.set('limit', String(params.limit))
+      if (params?.page != null) qs.set('page', String(params.page))
+      if (params?.limit != null) qs.set('limit', String(params.limit))
       return request(`/products?${qs}`)
     },
     get: (id: string) => request(`/products/${id}`),
@@ -91,7 +92,12 @@ export const api = {
 
   // ---- collections ----
   collections: {
-    list: () => request('/collections'),
+    list: (params?: { page?: number; limit?: number }) => {
+      const qs = new URLSearchParams()
+      if (params?.page != null) qs.set('page', String(params.page))
+      if (params?.limit != null) qs.set('limit', String(params.limit))
+      return request(`/collections?${qs}`)
+    },
     create: (body: any) => request('/collections', { method: 'POST', body: JSON.stringify(body) }),
     update: (id: string, body: any) => request(`/collections/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
     remove: (id: string) => request(`/collections/${id}`, { method: 'DELETE' }),
@@ -99,9 +105,11 @@ export const api = {
 
   // ---- orders ----
   orders: {
-    list: (params?: { status?: string }) => {
+    list: (params?: { status?: string; payment?: string; page?: number; limit?: number }) => {
       const qs = new URLSearchParams()
       if (params?.status) qs.set('status', params.status)
+      if (params?.page != null) qs.set('page', String(params.page))
+      if (params?.limit != null) qs.set('limit', String(params.limit))
       return request(`/orders?${qs}`)
     },
     get: (id: string, accessToken?: string) =>
@@ -120,7 +128,14 @@ export const api = {
 
   // ---- customers ----
   customers: {
-    list: () => request('/customers'),
+    list: (params?: { search?: string; sort?: string; page?: number; limit?: number }) => {
+      const qs = new URLSearchParams()
+      if (params?.search) qs.set('search', params.search)
+      if (params?.sort) qs.set('sort', params.sort)
+      if (params?.page != null) qs.set('page', String(params.page))
+      if (params?.limit != null) qs.set('limit', String(params.limit))
+      return request(`/customers?${qs}`)
+    },
     update: (id: string, body: any) => request(`/customers/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
   },
 
@@ -135,10 +150,12 @@ export const api = {
 
   // ---- reviews ----
   reviews: {
-    list: (params?: { productId?: string; status?: string }) => {
+    list: (params?: { productId?: string; status?: string; page?: number; limit?: number }) => {
       const qs = new URLSearchParams()
       if (params?.productId) qs.set('productId', params.productId)
       if (params?.status) qs.set('status', params.status)
+      if (params?.page != null) qs.set('page', String(params.page))
+      if (params?.limit != null) qs.set('limit', String(params.limit))
       return request(`/reviews?${qs}`)
     },
     create: (body: any) => request('/reviews', { method: 'POST', body: JSON.stringify(body) }),

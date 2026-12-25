@@ -1,6 +1,8 @@
 import { ReactNode, cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react'
+import {
+  AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Info, X, XCircle
+} from 'lucide-react'
 import { Portal, useDialog } from '../Overlay/Overlay'
 import type { OrderStatus, ProductStatus, ReviewStatus } from '../../types'
 
@@ -314,13 +316,70 @@ export function useToast() {
 // ---------------------------------------------------------------- pagination
 
 export function Pagination({ page, pages, onChange, total }: { page: number; pages: number; onChange: (p: number) => void; total?: number }) {
-  if (pages <= 1) return total != null ? <p className="text-xs text-ink/50">{total} item{total === 1 ? '' : 's'}</p> : null
+  if (pages <= 1) return null
+  const clamp = (p: number) => Math.max(1, Math.min(pages, p))
+  const go = (p: number) => onChange(clamp(p))
+
+  const visible = new Set<number>([1, pages, page])
+  for (let i = Math.max(1, page - 1); i <= Math.min(pages, page + 1); i++) visible.add(i)
+  const nums = Array.from(visible).sort((a, b) => a - b)
+
   return (
     <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-ink/50">{total != null ? `${total} items · ` : ''}Page {page} of {pages}</p>
+      <p className="text-xs text-ink/50">{total != null ? `${total.toLocaleString('en-IN')} items · ` : ''}Page {page} of {pages}</p>
       <div className="flex gap-1">
-        <button type="button" aria-label="Previous page" className={cx('rounded-none border border-ink/20 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition hover:border-ink hover:bg-ink hover:text-white', focusRing, controlBase)} disabled={page <= 1} onClick={() => onChange(page - 1)}>Prev</button>
-        <button type="button" aria-label="Next page" className={cx('rounded-none border border-ink/20 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition hover:border-ink hover:bg-ink hover:text-white', focusRing, controlBase)} disabled={page >= pages} onClick={() => onChange(page + 1)}>Next</button>
+        <button
+          type="button"
+          aria-label="Previous page"
+          disabled={page <= 1}
+          onClick={() => go(page - 1)}
+          className={cx(
+            'inline-flex items-center gap-1.5 rounded-none border border-ink/20 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition hover:border-ink hover:bg-ink hover:text-white disabled:opacity-40 disabled:cursor-not-allowed motion-reduce:transition-none',
+            focusRing,
+            controlBase,
+          )}
+        >
+          <ChevronLeft size={13} aria-hidden="true" /> Prev
+        </button>
+        {nums.map((n, i) => {
+          const prev = nums[i - 1]
+          const showEllipsis = prev != null && n - prev > 1
+          return (
+            <>
+              {showEllipsis && (
+                <span key={`ellipsis-${n}`} className="px-2 py-1.5 text-xs text-ink/40">…</span>
+              )}
+              <button
+                key={`page-${n}`}
+                type="button"
+                aria-label={`Page ${n}`}
+                aria-current={n === page ? 'page' : undefined}
+                onClick={() => go(n)}
+                className={cx(
+                  'inline-flex items-center justify-center rounded-none border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none',
+                  n === page
+                    ? 'border-ink bg-ink text-white'
+                    : 'border-ink/20 bg-white text-ink/70 hover:border-ink hover:bg-ink hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed',
+                )}
+              >
+                {n}
+              </button>
+            </>
+          )
+        })}
+        <button
+          type="button"
+          aria-label="Next page"
+          disabled={page >= pages}
+          onClick={() => go(page + 1)}
+          className={cx(
+            'inline-flex items-center gap-1.5 rounded-none border border-ink/20 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition hover:border-ink hover:bg-ink hover:text-white disabled:opacity-40 disabled:cursor-not-allowed motion-reduce:transition-none',
+            focusRing,
+            controlBase,
+          )}
+        >
+          Next <ChevronRight size={13} aria-hidden="true" />
+        </button>
       </div>
     </nav>
   )

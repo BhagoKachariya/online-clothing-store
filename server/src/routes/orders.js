@@ -45,10 +45,20 @@ const autoCancelExpired = async () => {
 router.get('/', auth, async (req, res) => {
   await autoCancelExpired()
   try {
-    const { status } = req.query
-    const filter = status ? { status } : {}
-    const orders = await Order.find(filter).sort({ createdAt: -1 })
-    res.json(orders)
+    const { status, payment, page, limit } = req.query
+    const filter = {}
+    if (status) filter.status = status
+    if (payment) filter.paymentStatus = payment
+    const lim = Number(limit || 50)
+    const skip = page != null ? (Number(page) - 1) * lim : 0
+    const [items, total] = await Promise.all([
+      Order.find(filter).sort({ createdAt: -1 }).skip(skip).limit(lim),
+      Order.countDocuments(filter),
+    ])
+    if (page != null) {
+      return res.json({ items, total, page: Number(page), pages: Math.max(1, Math.ceil(total / lim)) })
+    }
+    res.json(items)
   } catch (err) {
     res.status(500).json({ error: err.message })
   }

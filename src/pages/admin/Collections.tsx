@@ -1,19 +1,23 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { ArrowDown, ArrowUp, Edit2, Eye, EyeOff, FolderKanban, Plus, Trash2 } from 'lucide-react'
 import { useTable } from '../../hooks/useTable'
+import { usePaginatedTable } from '../../hooks/usePaginatedTable'
 import { db } from '../../lib/db'
 import {
-  Card, Confirm, EmptyState, Field, Modal, PageHeader, btnOutline, btnPrimary, cx, focusById, iconBtn, iconBtnDanger, useToast,
+  Card, Confirm, EmptyState, Field, Modal, PageHeader, Pagination, btnOutline, btnPrimary, cx, focusById, iconBtn, iconBtnDanger, useToast,
 } from '../../components/Admin/ui'
 import ImageUploader from '../../components/Admin/ImageUploader'
 import Visual from '../../components/Visual'
 import type { Collection } from '../../types'
+import { api } from '../../lib/api'
 
 interface Draft { id?: string; title: string; description: string; images: string[]; visible: boolean }
 
 const emptyDraft: Draft = { title: '', description: '', images: [], visible: true }
 
 const orderBtn = 'rounded-none border border-ink/20 p-1.5 transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-ink/20 disabled:hover:bg-transparent disabled:hover:text-ink motion-reduce:transition-none'
+
+const PAGE_SIZE = 10
 
 export default function CollectionsAdmin() {
   const collections = useTable('collections')
@@ -24,7 +28,13 @@ export default function CollectionsAdmin() {
   const [error, setError] = useState('')
   const [confirmDelete, setConfirmDelete] = useState<Collection | null>(null)
 
-  const sorted = [...collections].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+  const fetchPage = useCallback(
+    (page: number) => api.collections.list({ page, limit: PAGE_SIZE }),
+    []
+  )
+  const collectionsPage = usePaginatedTable(fetchPage, PAGE_SIZE)
+
+  const { items: sorted, total, page, pages, setPage } = collectionsPage
 
   const openCreate = () => { setDraft(emptyDraft); setError(''); setOpen(true) }
   const openEdit = (c: Collection) => {
@@ -118,6 +128,10 @@ export default function CollectionsAdmin() {
         )}
       </Card>
       <p className="mt-3 text-xs text-ink/50">Hidden collections stay in the admin but are removed from the storefront navigation and home page. New collections get a URL slug automatically from the title.</p>
+
+      <div className="mt-4">
+        <Pagination page={page} pages={pages} total={total} onChange={setPage} />
+      </div>
 
       <Modal open={open} onClose={() => setOpen(false)} title={draft.id ? 'Edit collection' : 'New collection'}
         footer={<>

@@ -6,13 +6,29 @@ import { auth } from '../middleware/auth.js'
 const router = express.Router()
 
 router.get('/', async (req, res) => {
-  const { status, collection, search, limit = 50 } = req.query
+  const { status, collection, search, page, limit, sort } = req.query
   const filter = {}
   if (status) filter.status = status
   if (collection) filter.collection = collection
   if (search) filter.name = { $regex: search, $options: 'i' }
-  const products = await Product.find(filter).sort({ createdAt: -1 }).limit(Number(limit))
-  res.json(products)
+  const lim = Number(limit || 50)
+  const skip = page != null ? (Number(page) - 1) * lim : 0
+  const sortMap = {
+    newest: { createdAt: -1 },
+    name: { name: 1 },
+    'price-asc': { price: 1 },
+    'price-desc': { price: -1 },
+    'stock-asc': { stock: 1 },
+  }
+  const sortSpec = sortMap[sort] || { createdAt: -1 }
+  const [items, total] = await Promise.all([
+    Product.find(filter).sort(sortSpec).skip(skip).limit(lim),
+    Product.countDocuments(filter),
+  ])
+  if (page != null) {
+    return res.json({ items, total, page: Number(page), pages: Math.max(1, Math.ceil(total / lim)) })
+  }
+  res.json(items)
 })
 
 router.get('/:id', async (req, res) => {

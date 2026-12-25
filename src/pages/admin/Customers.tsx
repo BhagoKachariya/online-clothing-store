@@ -1,32 +1,29 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, Users, X } from 'lucide-react'
-import { useTable } from '../../hooks/useTable'
+import { usePaginatedTable } from '../../hooks/usePaginatedTable'
 import { money, formatDate } from '../../lib/format'
+import { api } from '../../lib/api'
 import { Badge, Card, EmptyState, PageHeader, Pagination, btnOutline, cx, inputSm } from '../../components/Admin/ui'
 
 const PAGE_SIZE = 10
 
 export default function Customers() {
-  const customers = useTable('customers')
   const [search, setSearch] = useState('')
-  const [page, setPage] = useState(1)
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    return [...customers]
-      .filter((c) => !q || [c.name, c.email, c.phone].join(' ').toLowerCase().includes(q))
-      .sort((a, b) => b.totalSpent - a.totalSpent)
-  }, [customers, search])
+  const fetchPage = useCallback(
+    (p: number) => api.customers.list({ search: search.trim() || undefined, page: p, limit: PAGE_SIZE, sort: 'totalSpent-desc' }),
+    [search]
+  )
+  const customersPage = usePaginatedTable(fetchPage, PAGE_SIZE)
 
-  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const current = Math.min(page, pages)
-  const shown = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
+  const { items: customers, total, page, pages, setPage } = customersPage
+  const shown = customers
   const clear = () => { setSearch(''); setPage(1) }
 
   return (
     <div>
-      <PageHeader title="Customers" subtitle={`${customers.length} customers · created automatically when an order is placed`} />
+      <PageHeader title="Customers" subtitle={`${total} customers · created automatically when an order is placed`} />
 
       <Card className="mb-4 p-3">
         <div className="relative">
@@ -44,9 +41,9 @@ export default function Customers() {
 
       <Card className="overflow-hidden">
         {shown.length === 0 ? (
-          <EmptyState icon={<Users size={30} />} title={customers.length === 0 ? 'No customers yet' : 'No customers match your search'}
-            text={customers.length === 0 ? 'Customer profiles appear here after the first storefront checkout.' : 'Try a different name, email or phone.'}
-            action={customers.length > 0 && search ? <button type="button" onClick={clear} className={btnOutline}>Clear search</button> : undefined} />
+          <EmptyState icon={<Users size={30} />} title={total === 0 ? 'No customers yet' : 'No customers match your search'}
+            text={total === 0 ? 'Customer profiles appear here after the first storefront checkout.' : 'Try a different name, email or phone.'}
+            action={total > 0 && search ? <button type="button" onClick={clear} className={btnOutline}>Clear search</button> : undefined} />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] text-left text-sm">
@@ -81,7 +78,7 @@ export default function Customers() {
       </Card>
 
       <div className="mt-4">
-        <Pagination page={current} pages={pages} total={filtered.length} onChange={setPage} />
+        <Pagination page={page} pages={pages} total={total} onChange={setPage} />
       </div>
     </div>
   )

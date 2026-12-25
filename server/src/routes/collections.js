@@ -5,8 +5,17 @@ import { auth } from '../middleware/auth.js'
 const router = express.Router()
 
 router.get('/', async (req, res) => {
-  const collections = await Collection.find().sort({ order: 1 })
-  res.json(collections)
+  const { page, limit } = req.query
+  const lim = Number(limit || 50)
+  const skip = page != null ? (Number(page) - 1) * lim : 0
+  const [items, total] = await Promise.all([
+    Collection.find().sort({ order: 1 }).skip(skip).limit(lim),
+    Collection.countDocuments(),
+  ])
+  if (page != null) {
+    return res.json({ items, total, page: Number(page), pages: Math.max(1, Math.ceil(total / lim)) })
+  }
+  res.json(items)
 })
 
 router.post('/', auth, async (req, res) => {

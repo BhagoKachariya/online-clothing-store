@@ -135,7 +135,7 @@ export default function AdminLayout() {
     <div className="flex h-full flex-col">
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink/10 px-5">
         <Link to="/admin" className="block rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" onClick={() => setOpen(false)}>
-          <img src={logo} alt={settings.storeName} className="h-9 w-auto" />
+          <img src={logo} alt={settings.storeName} className="h-11 w-auto md:h-12" />
         </Link>
         <button type="button" className={cx(iconBtnCls, 'lg:hidden')} aria-label="Close sidebar" onClick={() => setOpen(false)}><X size={20} /></button>
       </div>
@@ -154,8 +154,8 @@ export default function AdminLayout() {
                     end={l.end}
                     onClick={() => setOpen(false)}
                     className={({ isActive }) => cx(
-                      'flex items-center gap-3 rounded-none px-3 py-2.5 text-sm tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none',
-                      isActive ? 'bg-ink font-medium text-white' : 'text-ink/70 hover:bg-ink/[0.04] hover:text-ink',
+                      'flex items-center gap-3 rounded-none px-3 py-2.5 text-base font-semibold tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transition-none',
+                      isActive ? 'bg-ink font-bold text-white' : 'text-ink/70 hover:bg-ink/[0.04] hover:text-ink',
                     )}
                   >
                     <Icon size={16} strokeWidth={1.6} className="shrink-0" aria-hidden="true" />
@@ -173,18 +173,8 @@ export default function AdminLayout() {
           </div>
         ))}
       </nav>
-      <div className="shrink-0 border-t border-ink/10 p-3">
-        <div className="mb-1 border-b border-ink/10 px-3 pb-3 pt-1">
-          <p className="truncate font-serif text-lg leading-tight">{user?.name}</p>
-          <p className="mt-0.5 truncate text-[11px] text-ink/50">{user?.email} · {user?.role}</p>
-        </div>
-        <button type="button" onClick={doLogout} className="flex w-full items-center gap-3 rounded-none px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-sale transition hover:bg-sale/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sale motion-reduce:transition-none">
-          <LogOut size={15} aria-hidden="true" /> Sign out
-        </button>
       </div>
-    </div>
-  )
-
+)
   return (
     <div className="admin-scope flex h-screen overflow-hidden bg-[#f6f4f0]">
       <a
@@ -231,7 +221,7 @@ export default function AdminLayout() {
           >
             <Menu size={20} />
           </button>
-          <img src={logo} alt={settings.storeName} className="h-8 w-auto lg:hidden" />
+          <img src={logo} alt={settings.storeName} className="h-10 w-auto sm:h-11 lg:hidden" />
           <h1 className="hidden text-left font-serif text-lg tracking-wide text-ink lg:block">{pageTitle}</h1>
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden text-sm text-ink/60 sm:inline">{user?.name}</span>
@@ -259,7 +249,7 @@ export default function AdminLayout() {
             </Link>
           </div>
         </header>
-        <main id="admin-main" ref={mainRef} tabIndex={-1} className="relative min-h-0 flex-1 overflow-y-auto p-4 outline-none sm:p-6 lg:p-8">
+        <main id="admin-main" ref={mainRef} tabIndex={-1} className={cx('relative min-h-0 flex-1 overflow-y-auto p-4 outline-none sm:p-6 lg:p-8', location.pathname === '/admin/settings' ? 'no-scrollbar' : '')}>
           <div className="mx-auto w-full max-w-[1300px]">
             <Outlet />
           </div>
