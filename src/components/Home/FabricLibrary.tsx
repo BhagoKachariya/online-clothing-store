@@ -107,7 +107,7 @@ function View({ stories }: { stories: any[] }) {
                       >
                         <img
                           src={`${import.meta.env.BASE_URL}${s.image.replace(/^\//, '')}`}
-                          alt={i === active ? `${s.kicker} â€” ${s.title}` : ''}
+                          alt={i === active ? `${s.kicker} — ${s.title}` : ''}
                           loading="lazy"
                           decoding="async"
                           className="h-full w-full object-cover"

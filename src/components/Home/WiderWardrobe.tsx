@@ -92,7 +92,7 @@ export default function WiderWardrobe({ products }: { products: Product[] }) {
               ) : (
                 <>
                   <span className="text-ink">{pad(range.start + 1)}</span>
-                  <span className="mx-1">â€“</span>
+                  <span className="mx-1">–</span>
                   <span className="text-ink">{pad(range.end + 1)}</span>
                 </>
               )}

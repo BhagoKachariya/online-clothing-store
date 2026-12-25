@@ -29,6 +29,7 @@ export default function Header() {
   const settings = useTable('settings')
   const site = useSite()
   const navLabels = site.nav ?? {}
+  const logo = settings.logo || '/images/logo/aurelia-logo.png'
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const prevCount = useRef(count)
@@ -114,8 +115,7 @@ export default function Header() {
           </button>
 
           <Link to="/" aria-label={`${settings.storeName} — home`} className="group shrink-0 text-center leading-none md:text-left">
-            <span className="block whitespace-nowrap font-serif text-[1.35rem] font-medium tracking-[0.2em] transition-colors duration-200 group-hover:text-ink/75 motion-reduce:transition-none sm:text-2xl md:text-[1.7rem]">{settings.storeName.toUpperCase()}</span>
-            <span className="mt-1 block pl-[0.34em] text-[7px] font-semibold uppercase tracking-[0.34em] text-ink/40 transition-colors duration-200 group-hover:text-[#a8802f] motion-reduce:transition-none sm:text-[8px] md:pl-0">{site.headerTagline ?? ''}</span>
+            <img src={logo} alt={settings.storeName} className="h-12 w-auto md:h-14 lg:h-16" />
           </Link>
 
           <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
@@ -229,8 +229,7 @@ export default function Header() {
         >
           <div className="flex h-20 items-center justify-between border-b border-ink/10 px-5">
             <span className="leading-none">
-              <span className="block font-serif text-2xl font-medium tracking-[0.2em]">{settings.storeName.toUpperCase()}</span>
-              <span className="mt-1 block text-[8px] font-semibold uppercase tracking-[0.34em] text-ink/40">{site.headerTagline ?? ''}</span>
+              <img src={logo} alt={settings.storeName} className="h-11 w-auto md:h-12" />
             </span>
             <button
               ref={menuCloseRef}

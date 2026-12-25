@@ -21,7 +21,10 @@ export interface DBShape {
 const VERSION = 3
 
 export const ORDER_FLOW: Record<OrderStatus, OrderStatus[]> = {
-  pending: ['paid', 'cancelled'],
+  awaiting_payment: ['payment_submitted', 'cancelled'],
+  payment_submitted: ['paid', 'awaiting_payment', 'cancelled'],
+  pending: ['confirmed', 'cancelled'],
+  confirmed: ['packed', 'cancelled', 'refunded'],
   paid: ['packed', 'cancelled', 'refunded'],
   packed: ['shipped', 'cancelled', 'refunded'],
   shipped: ['delivered', 'refunded'],
@@ -31,7 +34,7 @@ export const ORDER_FLOW: Record<OrderStatus, OrderStatus[]> = {
 }
 
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
-  pending: 'Pending', paid: 'Paid', packed: 'Packed', shipped: 'Shipped',
+  awaiting_payment: 'Awaiting payment', payment_submitted: 'Payment under verification', pending: 'Placed', confirmed: 'Confirmed', paid: 'Paid', packed: 'Packed', shipped: 'Shipped',
   delivered: 'Delivered', cancelled: 'Cancelled', refunded: 'Refunded',
 }
 

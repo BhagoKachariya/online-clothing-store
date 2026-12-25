@@ -82,7 +82,7 @@ export default function Cart() {
                     </div>
                     <div className="min-w-0 flex-1 px-3 sm:px-4">
                       <Link to={`/products/${p.id}`} className="block text-sm font-medium leading-tight hover:underline">{p.name}</Link>
-                      <p className="mt-1 text-xs text-ink/60">{i.colour} Â· Size {i.size}</p>
+                      <p className="mt-1 text-xs text-ink/60">{i.colour} · Size {i.size}</p>
                       <p className="mt-1 text-sm font-medium">{money(p.price)}</p>
                     </div>
                     <div className="col-span-2 sm:col-span-auto flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 px-3 sm:px-4 mt-4 sm:mt-0">
@@ -124,7 +124,7 @@ export default function Cart() {
           <div className="space-y-5">
             <div className="border border-ink/10 rounded-xl p-5 sm:p-6 bg-cream/40">
               <div className="flex justify-between text-sm"><span className="text-ink/60">Subtotal</span><span className="font-semibold">{money(subtotal)}</span></div>
-              {discount > 0 && <div className="flex justify-between text-xs text-sale mt-1"><span>Discount ({priced.coupon?.code ?? applied})</span><span>âˆ’{money(discount)}</span></div>}
+              {discount > 0 && <div className="flex justify-between text-xs text-sale mt-1"><span>Discount ({priced.coupon?.code ?? applied})</span><span>−{money(discount)}</span></div>}
               <div className="flex justify-between text-sm mt-2"><span className="text-ink/60">Shipping</span><span className="font-semibold">{shipping === 0 ? 'Free' : `+${money(shipping)}`}</span></div>
               <div className="flex justify-between text-sm mt-2"><span className="text-ink/60">Tax ({settings.taxRate}%)</span><span className="font-semibold">{money(priced.tax)}</span></div>
               <div className="flex justify-between text-base font-bold mt-2 border-t border-ink/10 pt-3"><span>Total</span><span>{money(total)}</span></div>

@@ -14,13 +14,15 @@ export default function Footer() {
     { key: 'facebook', href: social.facebook, Icon: Facebook, label: 'Facebook' },
     { key: 'youtube', href: social.youtube, Icon: Youtube, label: 'YouTube' },
   ].filter((s) => !!s.href)
-  const payments = site.footerPayments || (settings.paymentMethods ?? []).join(' Â· ')
+  const payments = site.footerPayments || (settings.paymentMethods ?? []).join(' · ')
 
   return (
     <footer className="mt-auto border-t border-ink/10 bg-cream-200 pt-14">
       <div className="container-page grid gap-10 pb-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-serif text-3xl tracking-[0.2em]">{settings.storeName.toUpperCase()}</p>
+          <Link to="/" aria-label={`${settings.storeName} — home`} className="inline-block">
+            <img src={settings.logo || '/images/logo/aurelia-logo.png'} alt={settings.storeName} className="h-16 w-auto sm:h-20" />
+          </Link>
           <p className="mt-3 max-w-xs text-sm text-ink/70">{site.footerAbout}</p>
           {socials.length > 0 && (
             <div className="mt-4 flex gap-3">
@@ -58,7 +60,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container-page flex flex-col items-center justify-between gap-3 border-t border-ink/10 py-5 text-xs text-ink/70 sm:flex-row">
-        <p>Â© {new Date().getFullYear()} {settings.storeName}. {site.footerCopyright}</p>
+        <p>© {new Date().getFullYear()} {settings.storeName}. {site.footerCopyright}</p>
         <p className="flex items-center gap-2"><CreditCard size={16} /> {payments}</p>
       </div>
     </footer>

@@ -79,6 +79,7 @@ export default function AdminLayout() {
   const reviews = useTable('reviews')
   const products = useTable('products')
   const settings = useTable('settings')
+  const logo = settings.logo || '/images/logo/aurelia-logo.png'
 
   useDialog(open, () => setOpen(false), mobilePanelRef)
 
@@ -133,7 +134,9 @@ export default function AdminLayout() {
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink/10 px-5">
-        <Link to="/admin" className="rounded-none font-serif text-xl tracking-[0.22em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" onClick={() => setOpen(false)}>AURELIA</Link>
+        <Link to="/admin" className="block rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" onClick={() => setOpen(false)}>
+          <img src={logo} alt={settings.storeName} className="h-9 w-auto" />
+        </Link>
         <button type="button" className={cx(iconBtnCls, 'lg:hidden')} aria-label="Close sidebar" onClick={() => setOpen(false)}><X size={20} /></button>
       </div>
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Admin">
@@ -228,7 +231,7 @@ export default function AdminLayout() {
           >
             <Menu size={20} />
           </button>
-          <span className="font-serif text-lg tracking-[0.2em] lg:hidden" aria-hidden="true">AURELIA</span>
+          <img src={logo} alt={settings.storeName} className="h-8 w-auto lg:hidden" />
           <h1 className="hidden text-left font-serif text-lg tracking-wide text-ink lg:block">{pageTitle}</h1>
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden text-sm text-ink/60 sm:inline">{user?.name}</span>

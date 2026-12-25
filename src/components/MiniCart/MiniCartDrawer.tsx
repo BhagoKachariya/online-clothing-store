@@ -78,7 +78,7 @@ export default function MiniCartDrawer({ open, onClose }: Props) {
                     <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div>
                         <Link to={`/products/${p.id}`} onClick={onClose} className="block text-sm font-medium leading-tight group-hover:underline">{p.name}</Link>
-                        <p className="mt-1 text-xs text-ink/60">{i.colour} Â· Size {i.size}</p>
+                        <p className="mt-1 text-xs text-ink/60">{i.colour} · Size {i.size}</p>
                         <p className="mt-1 text-sm font-medium">{money(p.price)}</p>
                       </div>
                       <div className="mt-2 flex items-end gap-2">

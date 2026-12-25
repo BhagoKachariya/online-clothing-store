@@ -45,8 +45,8 @@ export interface Collection {
 
 export interface CartItem { key: string; productId: string; colour: string; size: string; qty: number }
 
-export type OrderStatus = 'pending' | 'paid' | 'packed' | 'shipped' | 'delivered' | 'cancelled' | 'refunded'
-export type PaymentStatus = 'unpaid' | 'paid' | 'refunded'
+export type OrderStatus = 'awaiting_payment' | 'payment_submitted' | 'pending' | 'confirmed' | 'paid' | 'packed' | 'shipped' | 'delivered' | 'cancelled' | 'refunded'
+export type PaymentStatus = 'unpaid' | 'pending_verification' | 'paid' | 'refunded'
 
 export interface Address {
   fullName: string
@@ -177,6 +177,7 @@ export interface StoreSettings {
   paymentMethods: string[]
   upiId?: string
   qrImage?: string
+  logo?: string
   socialLinks: SocialLinks
 }
 

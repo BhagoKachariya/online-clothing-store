@@ -67,10 +67,10 @@ export default function Login() {
         </div>
         <div className="h-[600px] p-6 sm:p-8">
           <div className="mb-8 text-center">
-            <span className="font-serif text-3xl tracking-[0.2em]">{settings.storeName.toUpperCase()}</span>
+            <img loading="eager" src={settings.logo || '/images/logo/aurelia-logo.png'} alt={settings.storeName} className="mx-auto block h-20 w-auto sm:h-24" />
             <h1 className="mt-4 text-2xl font-serif">{mode === 'signin' ? 'Sign in to your account' : 'Create your account'}</h1>
             <p className="mt-1.5 text-sm text-ink/55">
-              {mode === 'signin' ? 'Welcome back â€” sign in to see your details and orders.' : `Join ${settings.storeName} for a faster checkout and order history.`}
+              {mode === 'signin' ? 'Welcome back — sign in to see your details and orders.' : `Join ${settings.storeName} for a faster checkout and order history.`}
             </p>
           </div>
 
@@ -184,7 +184,7 @@ export default function Login() {
             {site.loginNote}
           </p>
           <p className="mt-3 text-center text-xs text-ink/60">
-            <Link to="/" className="underline hover:text-ink">â† Back to store</Link>
+            <Link to="/" className="underline hover:text-ink">← Back to store</Link>
           </p>
         </div>
       </div>

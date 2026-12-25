@@ -10,6 +10,14 @@ const itemSchema = new mongoose.Schema({
   unitPrice: Number,
 }, { _id: true })
 
+const paymentProofSchema = new mongoose.Schema({
+  utr: String,
+  screenshotUrl: String,
+  screenshotPublicId: String,
+  submittedAt: Date,
+  rejectedReason: String,
+}, { _id: false })
+
 const orderSchema = new mongoose.Schema({
   number: { type: String, required: true, unique: true },
   customerId: mongoose.Schema.Types.ObjectId,
@@ -23,13 +31,18 @@ const orderSchema = new mongoose.Schema({
   shipping: { type: Number, default: 0 },
   tax: { type: Number, default: 0 },
   total: { type: Number, default: 0 },
-  status: { type: String, enum: ['pending', 'paid', 'packed', 'shipped', 'delivered', 'cancelled', 'refunded'], default: 'pending' },
-  paymentStatus: { type: String, enum: ['unpaid', 'paid', 'refunded'], default: 'unpaid' },
+  status: { type: String, enum: ['awaiting_payment', 'payment_submitted', 'paid', 'packed', 'shipped', 'delivered', 'cancelled', 'refunded'], default: 'awaiting_payment' },
+  paymentStatus: { type: String, enum: ['unpaid', 'pending_verification', 'paid', 'refunded'], default: 'unpaid' },
   paymentMethod: String,
+  paymentProof: paymentProofSchema,
   address: Object,
   notes: String,
   stockReserved: { type: Boolean, default: false },
+  couponApplied: { type: Boolean, default: false },
+  cancelledAt: Date,
   timeline: [{ status: String, at: Date, note: String }],
+  courier: String,
+  trackingNumber: String,
 }, { timestamps: true })
 
 export default mongoose.model('Order', orderSchema)

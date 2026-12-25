@@ -2,8 +2,12 @@ import { FormEvent, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { useTable } from '../../hooks/useTable'
 
 export default function AdminLogin() {
+  const settings = useTable('settings')
+  const logo = settings.logo || '/images/logo/aurelia-logo.png'
+
   const { loginError, user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -51,7 +55,7 @@ export default function AdminLogin() {
     <main className="flex min-h-screen items-center justify-center bg-[#f6f4f0] px-5 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <span className="font-serif text-3xl tracking-[0.28em]">AURELIA</span>
+          <img src={logo} alt={settings.storeName} className="mx-auto block h-14 w-auto" />
           <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-ink/45">Admin panel</p>
         </div>
         <div className="rounded-none border border-ink/15 border-t-2 border-t-ink bg-white p-6 sm:p-8">

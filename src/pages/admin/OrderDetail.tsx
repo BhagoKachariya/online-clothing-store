@@ -9,7 +9,7 @@ import Visual from '../../components/Visual'
 import type { OrderStatus } from '../../types'
 
 const ACTION_LABEL: Record<OrderStatus, string> = {
-  pending: 'Mark pending', paid: 'Mark as paid', packed: 'Mark as packed', shipped: 'Mark as shipped',
+  awaiting_payment: 'Mark awaiting payment', payment_submitted: 'Mark payment submitted', pending: 'Mark pending', confirmed: 'Mark confirmed', paid: 'Mark as paid', packed: 'Mark as packed', shipped: 'Mark as shipped',
   delivered: 'Mark as delivered', cancelled: 'Cancel order', refunded: 'Refund order',
 }
 const TIMELINE_LABEL: Record<string, string> = { ...ORDER_STATUS_LABEL, placed: 'Order placed' }
@@ -36,7 +36,7 @@ function OrderDetail({ id }: { id?: string }) {
     )
   }
 
-  const next = ORDER_FLOW[order.status]
+  const next = ORDER_FLOW[order.status] ?? []
   const units = order.items.reduce((s, it) => s + it.qty, 0)
   const savedNotes = order.notes ?? ''
   const notesDirty = notes.trim() !== savedNotes

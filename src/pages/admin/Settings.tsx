@@ -29,6 +29,8 @@ export default function Settings() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [qrBusy, setQrBusy] = useState(false)
   const qrInputRef = useRef<HTMLInputElement>(null)
+  const [logoBusy, setLogoBusy] = useState(false)
+  const logoInputRef = useRef<HTMLInputElement>(null)
 
   const saved: StoreSettings = { ...settings, paymentMethods: [...settings.paymentMethods], socialLinks: { ...settings.socialLinks } }
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved)
@@ -66,6 +68,22 @@ export default function Settings() {
     } finally {
       setQrBusy(false)
       if (qrInputRef.current) qrInputRef.current.value = ''
+    }
+  }
+
+  const onLogoUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setLogoBusy(true)
+    try {
+      const url = await saveImage(file)
+      setDraft((d) => ({ ...d, logo: url }))
+      toast('Logo uploaded.', 'success')
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Upload failed.', 'error')
+    } finally {
+      setLogoBusy(false)
+      if (logoInputRef.current) logoInputRef.current.value = ''
     }
   }
 
@@ -214,6 +232,24 @@ export default function Settings() {
                   </div>
                 </div>
               </Field>
+            </div>
+          </Card>
+
+          <Card className="p-5">
+            <h2 className="mb-1 font-serif text-xl font-normal">Site logo</h2>
+            <p className="mb-4 text-xs text-ink/50">Replaces the default Aurelia logo across the store, admin and loading screens.</p>
+            <div className="flex flex-wrap items-start gap-4">
+              <div className="h-24 w-auto overflow-hidden rounded border border-ink/10 bg-cream-200"><Visual id={draft.logo || '/images/logo/aurelia-logo.png'} className="h-24 w-auto" iconSize={40} /></div>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <input ref={logoInputRef} type="file" accept="image/*" className="hidden" onChange={onLogoUpload} />
+                  <button type="button" onClick={() => logoInputRef.current?.click()} disabled={logoBusy} className="btn-outline inline-flex items-center gap-1.5 !px-3 !py-1.5 text-xs">
+                    {logoBusy ? 'Uploading…' : 'Upload logo'}
+                  </button>
+                  <input className="input min-w-[240px] flex-1" value={draft.logo ?? ''} placeholder="Logo path/URL/id" onChange={(e) => setDraft((d) => ({ ...d, logo: e.target.value }))} />
+                </div>
+                <p className="text-xs text-ink/45">Transparent PNG/WebP recommended.</p>
+              </div>
             </div>
           </Card>
         </div>

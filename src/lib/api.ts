@@ -108,6 +108,11 @@ export const api = {
       request(`/orders/${id}${accessToken ? `?t=${encodeURIComponent(accessToken)}` : ''}`, { headers: asShopper() }),
     mine: () => request('/account/orders', { headers: asShopper() }),
     create: (body: any) => request('/orders', { method: 'POST', body: JSON.stringify(body), headers: asShopper() }),
+    submitPaymentProof: (id: string, body: any, accessToken?: string) =>
+      request(`/orders/${id}/payment-proof${accessToken ? `?t=${encodeURIComponent(accessToken)}` : ''}`, { method: 'POST', body: JSON.stringify(body), headers: asShopper() }),
+    approvePayment: (id: string) => request(`/orders/${id}/approve-payment`, { method: 'PATCH' }),
+    rejectPayment: (id: string, reason: string) => request(`/orders/${id}/reject-payment`, { method: 'PATCH', body: JSON.stringify({ reason }) }),
+    ship: (id: string, courier: string, trackingNumber: string) => request(`/orders/${id}/ship`, { method: 'PATCH', body: JSON.stringify({ courier, trackingNumber }) }),
     setNotes: (id: string, notes: string) => request(`/orders/${id}/notes`, { method: 'PATCH', body: JSON.stringify({ notes }) }),
     transition: (id: string, status: string, note?: string) =>
       request(`/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, note }) }),

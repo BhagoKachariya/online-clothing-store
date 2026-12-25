@@ -23,17 +23,21 @@ async function compress(file: File): Promise<Blob> {
   canvas.height = ch
   const ctx = canvas.getContext('2d')
   if (!ctx) return file
-  ctx.fillStyle = '#fbf7f0'
-  ctx.fillRect(0, 0, cw, ch)
+  const isPng = file.type === 'image/png'
+  if (!isPng) {
+    ctx.fillStyle = '#fbf7f0'
+    ctx.fillRect(0, 0, cw, ch)
+  }
   ctx.drawImage(bitmap as CanvasImageSource, 0, 0, cw, ch)
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82))
-  return blob && blob.size < file.size ? blob : file
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, isPng ? 'image/png' : 'image/jpeg', isPng ? undefined : 0.82))
+  return blob && (!isPng || blob.size < file.size) ? blob : file
 }
 
 /** Compress + upload an image to the backend. Returns a public URL. */
 export async function saveImage(file: File): Promise<string> {
   const blob = await compress(file)
-  const renamed = new File([blob], file.name, { type: 'image/jpeg' })
+  const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg'
+  const renamed = new File([blob], file.name, { type: mime })
   const { url } = await api.upload.image(renamed)
   return url
 }

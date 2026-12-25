@@ -30,7 +30,7 @@ export default function ProductCard({ product: p, showWishlist = true }: { produ
 
   const addWith = (size: string, colourName = colour) => {
     add(p, 1, colourName, size)
-    setAddedLabel(`Added âœ“ Â· ${size}${p.colours.length > 1 ? ` Â· ${colourName}` : ''}`)
+    setAddedLabel(`Added ✓ · ${size}${p.colours.length > 1 ? ` · ${colourName}` : ''}`)
     setPicking(false)
     flash()
   }
