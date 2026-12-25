@@ -1,0 +1,25 @@
+{
+  "name": "Powder Blue Linen Shirt",
+  "category": "Shirts",
+  "collection": "Tops",
+  "price": 1899,
+  "compareAt": 2399,
+  "description": "A relaxed button-down shirt in breathable powder-blue linen with a band collar, roll-up sleeves and a curved hem. Perfect for warm days and effortless layering.",
+  "fabric": "100% European flax linen",
+  "images": ["/images/p1-1.jpg"],
+  "colours": ["Powder Blue"],
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "variants": [
+    { "colour": "Powder Blue", "size": "XS", "stock": 8 },
+    { "colour": "Powder Blue", "size": "S", "stock": 12 },
+    { "colour": "Powder Blue", "size": "M", "stock": 15 },
+    { "colour": "Powder Blue", "size": "L", "stock": 11 },
+    { "colour": "Powder Blue", "size": "XL", "stock": 7 }
+  ],
+  "stock": 53,
+  "inStock": true,
+  "tags": ["linen", "shirt", "everyday"],
+  "bestSeller": true,
+  "status": "active",
+  "sku": "AUR-001"
+}

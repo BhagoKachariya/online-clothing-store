@@ -1,0 +1,400 @@
+{
+  "fabricStories": [
+    {
+      "id": "linen",
+      "name": "Linen",
+      "kicker": "European flax",
+      "title": "Linen, woven to breathe",
+      "description": "Pre-washed for softness from the very first wear, our linen is cut into easy shirts, dresses and co-ords that keep their shape through warm days and countless washes.",
+      "facts": "Lightweight · Breathable · Softens with wear",
+      "image": "/images/p5-1.jpg",
+      "to": "/search?q=linen",
+      "cta": "Shop linen"
+    },
+    {
+      "id": "cotton",
+      "name": "Cotton",
+      "kicker": "Pure cotton",
+      "title": "Cotton, soft and steady",
+      "description": "From pintuck tops to relaxed co-ords, pure cotton keeps its cool, holds colour beautifully and feels like a familiar favourite from day one.",
+      "facts": "Skin-friendly · Breathable · Easy care",
+      "image": "/images/Tops.jpg",
+      "to": "/collections/tops",
+      "cta": "Shop cotton tops"
+    },
+    {
+      "id": "ribbed-knits",
+      "name": "Ribbed knits",
+      "kicker": "Soft structure",
+      "title": "Knits, with a little give",
+      "description": "Ribbed sweaters and body-skimming midis in cotton-wool and viscose blends — warm without weight, with enough stretch to move with you.",
+      "facts": "Soft stretch · Layer-friendly · Warm",
+      "image": "/images/p6-1.jpg",
+      "to": "/search?q=ribbed",
+      "cta": "Shop knits"
+    },
+    {
+      "id": "wool-blends",
+      "name": "Wool blends",
+      "kicker": "Tailored layers",
+      "title": "Wool blends, cut with care",
+      "description": "Charcoal blazers and cropped jackets in wool blends hold a clean line over shirts and knits, adding polish to the everyday without feeling stiff.",
+      "facts": "Structured · Warm · Tailored fit",
+      "image": "/images/p8-1.jpg",
+      "to": "/collections/jackets",
+      "cta": "Shop tailored layers"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I choose the right size?",
+      "a": "Every style is cut in XS to XL and runs true to size. If you are between sizes, we suggest sizing up for dresses and kurtas. The full body-measurement chart is on our size guide."
+    },
+    {
+      "q": "When will my order arrive?",
+      "a": "Orders are dispatched within 1–2 working days and delivered in 3–6 working days across India. Shipping is free on orders above ₹1,999; orders below that are a flat ₹99."
+    },
+    {
+      "q": "Can I exchange a piece if the fit is off?",
+      "a": "Yes. Size exchanges are free — we arrange pickup and send your replacement size as soon as the original piece reaches us. Unworn items with tags can be returned within 15 days of delivery; sale items can be exchanged but not refunded."
+    },
+    {
+      "q": "How should I care for linen, cotton and knits?",
+      "a": "Wash linen and cotton on a gentle, cool cycle and line dry in the shade. A warm iron while slightly damp keeps linen crisp. Knits and wool blends are best hand-washed cold and dried flat to hold their shape."
+    },
+    {
+      "q": "Where is Aurelia made, and how do I pay?",
+      "a": "Every piece is designed and stitched in our small Surat studio, cut in small batches and checked by hand before it ships. We accept UPI, credit and debit cards, and net banking over an encrypted connection."
+    }
+  ],
+  "marquee": [
+    "Cut in small batches",
+    "Breathable linen & cotton",
+    "Made in India",
+    "Sizes XS–XL",
+    "Checked by hand",
+    "15-day returns"
+  ],
+  "styleNotes": [
+    {
+      "id": "linen-all-day",
+      "collection": "dresses",
+      "label": "Dresses",
+      "occasion": "Slow days",
+      "title": "Linen, all day",
+      "text": "An easy shirt dress and flat sandals take you from slow mornings to late lunches without a second thought.",
+      "tip": "Roll the sleeves, add a woven belt and keep everything else bare.",
+      "cta": "Shop dresses",
+      "image": "/images/p2-1.jpg"
+    },
+    {
+      "id": "layers-that-move",
+      "collection": "jackets",
+      "label": "Jackets",
+      "occasion": "Cool mornings",
+      "title": "Layers that move",
+      "text": "An unstructured utility jacket softens a plain tee and makes easy trousers feel considered.",
+      "tip": "Keep the palette tonal — olive, camel, charcoal — and let the fit stay relaxed.",
+      "cta": "Shop jackets",
+      "image": "/images/p7-1.jpg"
+    },
+    {
+      "id": "a-print-for-everyday",
+      "collection": "kurtas",
+      "label": "Kurtas",
+      "occasion": "Everyday ease",
+      "title": "A print for every day",
+      "text": "Block prints and pure cotton, worn with straight trousers and a single silver accent.",
+      "tip": "One accent is enough — let the print lead and keep the rest quiet.",
+      "cta": "Shop kurtas",
+      "image": "/images/Kurtas.jpg"
+    }
+  ],
+  "features": [
+    {
+      "title": "Quality fabrics",
+      "text": "Cotton, linen and silk blends, checked before dispatch."
+    },
+    {
+      "title": "Free shipping",
+      "text": "Free delivery on orders above ₹1,999."
+    },
+    {
+      "title": "Secure payments",
+      "text": "UPI, cards and net banking, fully encrypted."
+    },
+    {
+      "title": "Easy returns",
+      "text": "15-day returns on unworn items."
+    }
+  ],
+  "text": {
+    "Home.1": "Featured collection",
+    "Home.2": "New dresses, tops and kurtas for the season.",
+    "Home.3": "New arrivals are on the way. Check back soon.",
+    "Home.4": "View all",
+    "Home.5": "The atelier",
+    "Home.6": "Cut & checked by hand",
+    "Home.7": "The Aurelia craft",
+    "Home.8": "Cut well,",
+    "Home.9": "stitched to last",
+    "Home.10": "Every garment is cut in small batches, pre-washed and checked by hand before it ships. Sizes run XS to XL, with free exchanges if the fit is off.",
+    "Home.11": "Our story",
+    "Home.12": "Explore the collection",
+    "Home.13": "Shop by collection",
+    "Home.14": "New season",
+    "Home.15": "View collections",
+    "Home.16": "Best sellers",
+    "Home.17": "The Aurelia promise",
+    "Home.18": "Considered from thread to doorstep",
+    "Home.19": "Four quiet assurances that come with every Aurelia order.",
+    "FabricLibrary.1": "The fabric library",
+    "FabricLibrary.2": "Cloth worth",
+    "FabricLibrary.3": "knowing",
+    "FabricLibrary.4": "The hand-feel of a garment is decided long before it is cut. These are the four families of cloth we return to, season after season.",
+    "FabricLibrary.5": "0",
+    "FabricLibrary.6": "Choose a fabric to see how it is cut, worn and cared for.",
+    "FabricLibrary.7": "0",
+    "FabricLibrary.8": "/ 0",
+    "GoodToKnow.1": "The details",
+    "GoodToKnow.2": "Good to",
+    "GoodToKnow.3": "know",
+    "GoodToKnow.4": "Sizing, delivery, exchanges and care — the answers we are asked for most, gathered in one quiet place.",
+    "GoodToKnow.5": "Size guide",
+    "GoodToKnow.6": "Shipping & returns",
+    "GoodToKnow.7": "Contact us",
+    "GoodToKnow.8": "0",
+    "MarqueeBand.1": "Aurelia: cut in small batches, breathable linen and cotton, made in India, sizes XS to XL, checked by hand, 15-day returns.",
+    "StyleNotes.1": "The styling notes",
+    "StyleNotes.2": "Three ways to",
+    "StyleNotes.3": "wear the season",
+    "StyleNotes.4": "Simple pairings from the Aurelia wardrobe — a little inspiration before you choose your pieces.",
+    "StyleNotes.5": "No. 0",
+    "StyleNotes.6": "Styling note",
+    "WiderWardrobe.1": "Keep exploring",
+    "WiderWardrobe.2": "The wider wardrobe",
+    "WiderWardrobe.3": "Shirts, knits, blazers and easy layers — the pieces beyond the first edit.",
+    "WiderWardrobe.4": "Scroll to explore",
+    "Newsletter.1": "Join the Aurelia list",
+    "Newsletter.2": "New arrivals and private offers, once a month.",
+    "Newsletter.3": "Thanks for subscribing. Look out for our next edit in your inbox.",
+    "Newsletter.4": "Email address",
+    "Newsletter.5": "Subscribe",
+    "Newsletter.6": "Enter a valid email address, like name@example.com.",
+    "Testimonials.1": "What our customers say",
+    "craftImage": "/images/p1-1.jpg",
+    "announcement": "Free shipping on orders above ₹1,999 · Easy 15-day returns"
+  },
+  "stats": [
+    {
+      "value": "Small batch",
+      "label": "Cut & sewn"
+    },
+    {
+      "value": "XS–XL",
+      "label": "Size range"
+    },
+    {
+      "value": "By hand",
+      "label": "Checked"
+    },
+    {
+      "value": "15 days",
+      "label": "Returns"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t-1",
+      "name": "Ananya R.",
+      "text": "The linen shirt is soft, breathable and beautifully stitched. It has quickly become my everyday favourite.",
+      "stars": 5
+    },
+    {
+      "id": "t-2",
+      "name": "Meera K.",
+      "text": "Lovely fit and the fabric feels premium. Delivery was quick and the packaging was thoughtful.",
+      "stars": 5
+    },
+    {
+      "id": "t-3",
+      "name": "Sneha P.",
+      "text": "My shirt dress is perfect for both work and weekends. The sizing guide was spot on.",
+      "stars": 4
+    }
+  ],
+  "about": {
+    "kicker": "Our story",
+    "heading": "About Aurelia",
+    "image": "/images/p5-1.jpg",
+    "body": [
+      "Aurelia began in a small Surat studio with one idea: good clothes should fit well and last, without the fuss.",
+      "We choose cotton, linen and silk blends, cut them in sizes XS to XL, and check every garment by hand before it ships. Returns and exchanges are open for 15 days."
+    ],
+    "ctaLabel": "Shop collections",
+    "ctaTo": "/collections"
+  },
+  "contact": {
+    "kicker": "We are here to help",
+    "heading": "Contact us",
+    "intro": "Questions about an order, sizing or an exchange? We reply within one working day.",
+    "success": "Message sent. We'll be in touch soon.",
+    "submitLabel": "Send message"
+  },
+  "policies": {
+    "shippingReturns": {
+      "heading": "Shipping & returns",
+      "shipping": {
+        "title": "Shipping.",
+        "body": "Free insured shipping on orders above {freeShipping}. Orders below that are charged a flat {shippingFee}. Orders are dispatched within 1–2 working days and delivered in 3–6 working days across India."
+      },
+      "returns": {
+        "title": "Returns.",
+        "body": "Return unworn items with tags attached within 15 days of delivery for a refund or exchange. Sale items can be exchanged but not refunded. Contact us with your order number to start a return."
+      },
+      "exchanges": {
+        "title": "Exchanges.",
+        "body": "Size exchanges are free — we'll arrange pickup and send your replacement size as soon as the original piece reaches us."
+      }
+    },
+    "product": {
+      "careTitle": "Product information",
+      "care": "Category: {category}. Fabric: {fabric}. Machine wash cold and dry in shade.",
+      "shippingTitle": "Shipping",
+      "shipping": "Free insured shipping on orders above {freeShipping}. Delivered in 3–6 working days across India.",
+      "returnsTitle": "Returns",
+      "returns": "Return unworn items with tags within 15 days for a refund or exchange. Sale items can be exchanged but not refunded."
+    }
+  },
+  "sizeGuide": {
+    "heading": "Size guide",
+    "intro": "Body measurements in inches. All Aurelia styles are cut true to size; if you're between sizes, we recommend sizing up for kurtas and dresses.",
+    "note": "Measurements are body, not garment. Model is 5'6\" and wears a size M in most styles.",
+    "rows": [
+      {
+        "size": "XS",
+        "bust": "30–32\"",
+        "waist": "24–26\"",
+        "hips": "34–36\"",
+        "fit": "Fits like an XS"
+      },
+      {
+        "size": "S",
+        "bust": "32–34\"",
+        "waist": "26–28\"",
+        "hips": "36–38\"",
+        "fit": "Fits like an S"
+      },
+      {
+        "size": "M",
+        "bust": "34–36\"",
+        "waist": "28–30\"",
+        "hips": "38–40\"",
+        "fit": "True to size"
+      },
+      {
+        "size": "L",
+        "bust": "36–38\"",
+        "waist": "30–32\"",
+        "hips": "40–42\"",
+        "fit": "Fits like an L"
+      },
+      {
+        "size": "XL",
+        "bust": "38–40\"",
+        "waist": "32–34\"",
+        "hips": "42–44\"",
+        "fit": "Fits like an XL"
+      }
+    ]
+  },
+  "site": {
+    "headerTagline": "Clothing — India",
+    "atelierNote": "Cut in small batches, checked by hand before it ships.",
+    "searchPlaceholder": "Search dresses, kurtas, jackets…",
+    "searchHints": "Try \"linen\", \"kurta\" or \"dress\"",
+    "searchEscHint": "Press Esc to close",
+    "searchEmpty": "No matches. Try \"dress\", \"kurta\" or \"linen\".",
+    "mobileExploreLabel": "Explore",
+    "mobileAtelierLabel": "The Aurelia atelier",
+    "nav": {
+      "home": "Home",
+      "collections": "Collections",
+      "about": "About",
+      "contact": "Contact",
+      "wishlist": "Wishlist",
+      "cart": "Cart",
+      "account": "My account",
+      "signIn": "Sign in"
+    },
+    "footerAbout": "Everyday and occasion wear, designed and stitched in India.",
+    "footerQuickHeading": "Quick links",
+    "footerSupportHeading": "Customer support",
+    "footerContactHeading": "Contact",
+    "footerLinks": {
+      "allCollections": "All collections",
+      "search": "Search",
+      "wishlist": "Wishlist",
+      "about": "About us",
+      "contact": "Contact us",
+      "cart": "Your cart",
+      "shippingReturns": "Shipping & returns",
+      "sizeGuide": "Size guide"
+    },
+    "footerPayments": "Visa · Mastercard · RuPay · UPI · Net banking",
+    "footerCopyright": "All rights reserved.",
+    "orderThanks": "Thank you for your order",
+    "orderDemoNote": "This demo store doesn't take real payments, so nothing was charged.",
+    "orderNotFoundTitle": "Order not found",
+    "orderNotFoundText": "We couldn't find that order in this browser.",
+    "checkoutDemoNote": "Demo checkout — no real payment is processed and no card details are collected.",
+    "secureCheckoutNote": "Secure demo checkout · Free 15-day returns",
+    "loginNote": "Accounts are stored in this browser only for this demo store.",
+    "defaultState": "Gujarat",
+    "checkoutStates": [
+      "Andhra Pradesh",
+      "Assam",
+      "Bihar",
+      "Chhattisgarh",
+      "Delhi",
+      "Goa",
+      "Gujarat",
+      "Haryana",
+      "Himachal Pradesh",
+      "Jharkhand",
+      "Karnataka",
+      "Kerala",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Odisha",
+      "Punjab",
+      "Rajasthan",
+      "Tamil Nadu",
+      "Telangana",
+      "Uttar Pradesh",
+      "Uttarakhand",
+      "West Bengal"
+    ],
+    "swatches": {
+      "Mustard": "#d19a1f",
+      "Ivory": "#f7f3e8",
+      "Stone": "#b9b3aa",
+      "Charcoal": "#4a4640",
+      "Indigo": "#233663",
+      "Black": "#121212",
+      "Blush": "#f8d3d0",
+      "Sage": "#a9a598"
+    }
+  },
+  "collectionsPage": {
+    "kicker": "The Aurelia wardrobe",
+    "heading": "Collections",
+    "summary": "considered edits — from easy linens to occasion pieces, each cut in small batches.",
+    "emptyTitle": "No collections yet",
+    "emptyText": "New edits are on their way. Check back soon.",
+    "backHome": "Back to home",
+    "collectionEmpty": "No products in this collection yet.",
+    "notFoundTitle": "Collection not found",
+    "browseLabel": "Browse collections"
+  }
+}

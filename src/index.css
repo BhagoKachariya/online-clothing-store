@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply font-serif text-ink bg-cream-50 antialiased overflow-x-hidden; }
+  h1, h2, h3 {
+    @apply font-serif font-medium italic tracking-[0.3px] text-center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: #E8E5E0;
+    text-align: center;
+  }
+  @media (min-width: 768px) {
+    h1, h2, h3 { font-size: 26px; }
+  }
+  @media (min-width: 1024px) {
+    h1, h2, h3 { font-size: 30px; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1400px] px-5 md:px-10; }
+  .btn { @apply inline-flex items-center justify-center border border-ink bg-ink px-8 py-3 text-sm tracking-wide text-white transition hover:bg-cream hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50; }
+  .btn-outline { @apply inline-flex items-center justify-center border border-ink bg-transparent px-8 py-3 text-sm tracking-wide text-ink transition hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50; }
+  .btn-inline { @apply inline-flex items-center gap-2 border border-ink px-4 py-2 text-xs tracking-wide text-ink transition hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2; }
+  .input { @apply w-full border border-ink/40 px-4 py-3 text-sm outline-none transition-colors focus:border-ink focus-visible:ring-2 focus-visible:ring-ink/10; }
+}
+
+.scroll-reveal { transition: opacity 450ms ease-out, transform 450ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { display: flex; width: max-content; animation: marqueeScroll 46s linear infinite; will-change: transform; }
+.marquee-band:hover .marquee-track,
+.marquee-band:focus-within .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
+  .animate-check-in, .animate-toast-in, .animate-search-down, .animate-stagger, .fade-in-page, .animate-hero-text, .animate-product-image {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-track { animation: none !important; transform: none !important; width: auto; flex-wrap: wrap; justify-content: center; will-change: auto; }
+  .marquee-track > div { flex-wrap: wrap; justify-content: center; width: 100%; }
+  .marquee-duplicate { display: none !important; }
+}
+
+@keyframes checkIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.animate-check-in { animation: checkIn 550ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-toast-in { animation: toastIn 350ms ease-out forwards; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-search-down { animation: slideDown 220ms ease-out forwards; }
+
+@keyframes staggerIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-stagger { animation: staggerIn 400ms ease-out forwards; }
+
+/* No fill-mode: after the fade, transform must return to `none` so fixed overlays stay viewport-anchored. */
+.fade-in-page { animation: fadeInPage 220ms ease-out; }
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroTextIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-hero-text { animation: heroTextIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes productImageIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-product-image { animation: productImageIn 300ms ease-out forwards; }
+
+/* Same fonts and heading style across the store and admin panel. */
+:root {
+  --font-serif: 'Fraunces Variable';
+  --font-sans: 'Figtree Variable';
+}
+@layer base {
+  body { font-family: 'Figtree Variable', system-ui, sans-serif; line-height: 1.6; }
+  h1, h2, h3 {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-style: normal;
+    font-weight: 550;
+    color: inherit;
+  }
+}

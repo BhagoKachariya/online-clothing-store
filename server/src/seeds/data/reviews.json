@@ -1,0 +1,29 @@
+[
+  {
+    "productSku": "AUR-001",
+    "productName": "Powder Blue Linen Shirt",
+    "customerName": "Ananya Sharma",
+    "rating": 5,
+    "title": "Lovely linen shirt",
+    "body": "Soft, breathable and true to size. Perfect for summer.",
+    "status": "approved"
+  },
+  {
+    "productSku": "AUR-007",
+    "productName": "Olive Utility Jacket",
+    "customerName": "Rohan Mehta",
+    "rating": 4,
+    "title": "Great jacket",
+    "body": "Good quality fabric and fit. Fast delivery.",
+    "status": "approved"
+  },
+  {
+    "productSku": "AUR-010",
+    "productName": "Cream Ribbed Knit Sweater",
+    "customerName": "Sneha Reddy",
+    "rating": 5,
+    "title": "Cosy sweater",
+    "body": "Very soft and warm. Love the neutral colour.",
+    "status": "approved"
+  }
+]

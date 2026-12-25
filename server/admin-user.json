@@ -1,0 +1,7 @@
+{
+  "name": "Store Owner",
+  "email": "admin@gmail.com",
+  "password": "admin@123",
+  "role": "owner",
+  "active": true
+}

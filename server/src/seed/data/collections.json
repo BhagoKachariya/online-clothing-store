@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Tops",
+    "description": "Shirts, blouses, knitwear and co-ords in soft, breathable fabrics.",
+    "image": "/images/collections/tops.jpg",
+    "order": 0,
+    "visible": true
+  },
+  {
+    "title": "Dresses",
+    "description": "Linen shirt dresses, knit midis and easy wrap silhouettes.",
+    "image": "/images/collections/dresses.jpg",
+    "order": 1,
+    "visible": true
+  },
+  {
+    "title": "Jackets",
+    "description": "Blazers, utility jackets and cardigans for effortless layering.",
+    "image": "/images/collections/jackets.jpg",
+    "order": 2,
+    "visible": true
+  },
+  {
+    "title": "Kurtas",
+    "description": "Everyday block prints and relaxed silhouettes in pure cotton.",
+    "image": "/images/collections/kurtas.jpg",
+    "order": 3,
+    "visible": true
+  }
+]

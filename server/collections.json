@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Tops",
+    "description": "Shirts, blouses, knitwear and co-ords in soft, breathable fabrics.",
+    "image": "/images/Tops.jpg",
+    "order": 0,
+    "visible": true
+  },
+  {
+    "title": "Dresses",
+    "description": "Linen shirt dresses, knit midis and easy wrap silhouettes.",
+    "image": "/images/Dresses.jpg",
+    "order": 1,
+    "visible": true
+  },
+  {
+    "title": "Jackets",
+    "description": "Blazers, utility jackets and cardigans for effortless layering.",
+    "image": "/images/Jackets.jpg",
+    "order": 2,
+    "visible": true
+  },
+  {
+    "title": "Kurtas",
+    "description": "Everyday block prints and relaxed silhouettes in pure cotton.",
+    "image": "/images/kurttas.jpg",
+    "order": 3,
+    "visible": true
+  },
+  {
+    "title": "Co-ord Sets",
+    "description": "Tonal linen and knit co-ord outfits for relaxed dressing.",
+    "image": "/images/CoordSets.jpg",
+    "order": 4,
+    "visible": true
+  }
+]

@@ -1,0 +1,8 @@
+[
+  { "key": "site.name", "value": "Aurelia" },
+  { "key": "site.tagline", "value": "Timeless linen essentials, made for everyday ease." },
+  { "key": "site.currency", "value": "INR" },
+  { "key": "site.contact.email", "value": "hello@aurelia.in" },
+  { "key": "site.shipping.freeThreshold", "value": 2999 },
+  { "key": "site.announcement", "value": "Free shipping on orders above \u20B91,999 \u00b7 Easy 15-day returns" }
+]

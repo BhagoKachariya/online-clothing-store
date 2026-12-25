@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Powder Blue Linen Shirt",
+    "category": "Shirts",
+    "collection": "Tops",
+    "price": 1899,
+    "compareAt": 2399,
+    "description": "A relaxed button-down shirt in breathable powder-blue linen with a band collar, roll-up sleeves and a curved hem.",
+    "fabric": "100% European flax linen",
+    "colour": "Powder Blue",
+    "colours": ["Powder Blue"],
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "variants": [
+      { "colour": "Powder Blue", "size": "XS", "stock": 8 },
+      { "colour": "Powder Blue", "size": "S", "stock": 12 },
+      { "colour": "Powder Blue", "size": "M", "stock": 15 },
+      { "colour": "Powder Blue", "size": "L", "stock": 11 },
+      { "colour": "Powder Blue", "size": "XL", "stock": 7 }
+    ],
+    "stock": 53,
+    "inStock": true,
+    "tags": ["linen", "shirt", "everyday"],
+    "bestSeller": true,
+    "status": "active",
+    "sku": "AUR-001",
+    "image": "/images/p1-1.jpg"
+  },
+  {
+    "name": "Oat Linen Shirt Dress",
+    "category": "Dresses",
+    "collection": "Dresses",
+    "price": 2899,
+    "compareAt": 3499,
+    "description": "An easy midi shirt dress in warm oat linen with chest pockets, a self-tie waist and side slits.",
+    "fabric": "100% linen",
+    "colour": "Oatmeal",
+    "colours": ["Oatmeal"],
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "variants": [
+      { "colour": "Oatmeal", "size": "XS", "stock": 6 },
+      { "colour": "Oatmeal", "size": "S", "stock": 10 },
+      { "colour": "Oatmeal", "size": "M", "stock": 13 },
+      { "colour": "Oatmeal", "size": "L", "stock": 9 },
+      { "colour": "Oatmeal", "size": "XL", "stock": 5 }
+    ],
+    "stock": 43,
+    "inStock": true,
+    "tags": ["linen", "dress", "midi"],
+    "bestSeller": true,
+    "status": "active",
+    "sku": "AUR-002",
+    "image": "/images/p2-1.jpg"
+  },
+  {
+    "name": "Sage Linen Shirt",
+    "category": "Shirts",
+    "collection": "Tops",
+    "price": 1999,
+    "compareAt": 2499,
+    "description": "A soft sage linen shirt with a classic collar and relaxed fit.",
+    "fabric": "100% linen",
+    "colour": "Sage Green",
+    "colours": ["Sage Green"],
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "variants": [
+      { "colour": "Sage Green", "size": "XS", "stock": 10 },
+      { "colour": "Sage Green", "size": "S", "stock": 14 },
+      { "colour": "Sage Green", "size": "M", "stock": 12 },
+      { "colour": "Sage Green", "size": "L", "stock": 9 },
+      { "colour": "Sage Green", "size": "XL", "stock": 5 }
+    ],
+    "stock": 50,
+    "inStock": true,
+    "tags": ["linen", "shirt", "workwear"],
+    "bestSeller": false,
+    "status": "active",
+    "sku": "AUR-003",
+    "image": "/images/p3-1.jpg"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "number": "ORD-0001",
+    "customerEmail": "ananya.sharma@example.com",
+    "customerName": "Ananya Sharma",
+    "customerPhone": "+91 98765 43210",
+    "items": [
+      { "productSku": "AUR-001", "name": "Powder Blue Linen Shirt", "image": "/images/p1-1.jpg", "colour": "Powder Blue", "size": "M", "qty": 1, "unitPrice": 1899 },
+      { "productSku": "AUR-010", "name": "Cream Ribbed Knit Sweater", "image": "/images/p10-1.jpg", "colour": "Ivory", "size": "S", "qty": 1, "unitPrice": 2299 }
+    ],
+    "subtotal": 4198,
+    "discount": 0,
+    "couponCode": "",
+    "shipping": 0,
+    "tax": 0,
+    "total": 4198,
+    "status": "delivered",
+    "paymentStatus": "paid",
+    "paymentMethod": "card",
+    "address": {
+      "label": "Home",
+      "street": "12 Brigade Road",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "pincode": "560001",
+      "country": "India"
+    },
+    "notes": "Please leave at door",
+    "timeline": [
+      { "status": "pending", "at": "2026-11-01T10:00:00Z", "note": "Order placed" },
+      { "status": "paid", "at": "2026-11-01T10:05:00Z", "note": "Payment received" },
+      { "status": "shipped", "at": "2026-11-02T09:30:00Z", "note": "Dispatched" },
+      { "status": "delivered", "at": "2026-11-03T14:15:00Z", "note": "Delivered" }
+    ]
+  },
+  {
+    "number": "ORD-0002",
+    "customerEmail": "rohan.mehta@example.com",
+    "customerName": "Rohan Mehta",
+    "customerPhone": "+91 91234 56789",
+    "items": [
+      { "productSku": "AUR-007", "name": "Olive Utility Jacket", "image": "/images/p7-1.jpg", "colour": "Olive Green", "size": "L", "qty": 1, "unitPrice": 3299 }
+    ],
+    "subtotal": 3299,
+    "discount": 0,
+    "couponCode": "",
+    "shipping": 0,
+    "tax": 0,
+    "total": 3299,
+    "status": "shipped",
+    "paymentStatus": "paid",
+    "paymentMethod": "upi",
+    "address": {
+      "label": "Work",
+      "street": "45 Connaught Place",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "pincode": "110001",
+      "country": "India"
+    },
+    "notes": "",
+    "timeline": [
+      { "status": "pending", "at": "2026-11-10T16:20:00Z", "note": "Order placed" },
+      { "status": "paid", "at": "2026-11-10T16:25:00Z", "note": "Payment received" },
+      { "status": "shipped", "at": "2026-11-11T11:00:00Z", "note": "Dispatched" }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "announcement": "Free shipping on orders above ₹1,999 · Easy 15-day returns",
+  "heroSlides": [
+    {
+      "id": "slide-1",
+      "heading": "The New Collection",
+      "text": "Breathable linen, soft knits and relaxed tailoring for everyday dressing.",
+      "cta": "Shop new arrivals",
+      "to": "/collections",
+      "image": "/images/clothing-banners/hero-1-new-collection.jpg"
+    },
+    {
+      "id": "slide-2",
+      "heading": "Everyday Essentials",
+      "text": "Elevated basics in warm, earthy tones — made for layering all year round.",
+      "cta": "Explore the edit",
+      "to": "/collections/tops",
+      "image": "/images/clothing-banners/hero-2-mega-sale.jpg"
+    }
+  ],
+  "testimonials": []
+}

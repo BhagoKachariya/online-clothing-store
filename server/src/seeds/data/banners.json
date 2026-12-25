@@ -1,0 +1,24 @@
+[
+  {
+    "key": "home.banner.1",
+    "value": {
+      "id": "hero-1",
+      "heading": "The New Collection",
+      "text": "Breathable linen, soft knits and relaxed tailoring for everyday dressing.",
+      "cta": "Shop new arrivals",
+      "to": "/collections",
+      "image": "/images/clothing-banners/hero-1-new-collection.jpg"
+    }
+  },
+  {
+    "key": "home.banner.2",
+    "value": {
+      "id": "hero-2",
+      "heading": "Everyday Essentials",
+      "text": "Elevated basics in warm, earthy tones — made for layering all year round.",
+      "cta": "Explore the edit",
+      "to": "/collections/tops",
+      "image": "/images/clothing-banners/hero-2-mega-sale.jpg"
+    }
+  }
+]

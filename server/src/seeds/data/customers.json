@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Ananya Sharma",
+    "email": "ananya.sharma@example.com",
+    "phone": "+91 98765 43210",
+    "addresses": [
+      {
+        "label": "Home",
+        "street": "12 Brigade Road",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560001",
+        "country": "India",
+        "default": true
+      }
+    ],
+    "totalSpent": 5198,
+    "orderCount": 2,
+    "blocked": false
+  },
+  {
+    "name": "Rohan Mehta",
+    "email": "rohan.mehta@example.com",
+    "phone": "+91 91234 56789",
+    "addresses": [
+      {
+        "label": "Work",
+        "street": "45 Connaught Place",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "pincode": "110001",
+        "country": "India",
+        "default": true
+      }
+    ],
+    "totalSpent": 3299,
+    "orderCount": 1,
+    "blocked": false
+  },
+  {
+    "name": "Sneha Reddy",
+    "email": "sneha.reddy@example.com",
+    "phone": "+91 99887 76655",
+    "addresses": [
+      {
+        "label": "Home",
+        "street": "8 Jubilee Hills",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "pincode": "500033",
+        "country": "India",
+        "default": true
+      }
+    ],
+    "totalSpent": 0,
+    "orderCount": 0,
+    "blocked": false
+  }
+]

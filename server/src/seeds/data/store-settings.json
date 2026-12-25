@@ -1,0 +1,18 @@
+{
+  "storeName": "Aurelia",
+  "tagline": "Timeless linen essentials, made for everyday ease.",
+  "currency": "₹",
+  "supportEmail": "hello@aurelia.in",
+  "supportPhone": "+91 98765 43210",
+  "address": "Ring Road, Surat, Gujarat 395002",
+  "freeShippingThreshold": 1999,
+  "shippingFee": 99,
+  "taxRate": 5,
+  "lowStockThreshold": 4,
+  "paymentMethods": ["UPI", "Card", "Net Banking", "Cash on Delivery"],
+  "socialLinks": {
+    "instagram": "https://instagram.com",
+    "facebook": "https://facebook.com",
+    "youtube": "https://youtube.com"
+  }
+}
